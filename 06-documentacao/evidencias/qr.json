@@ -1,0 +1,42 @@
+{
+  "contato": {
+    "svg": true,
+    "png": true
+  },
+  "portifolio": {
+    "svg": true,
+    "png": true
+  },
+  "gestao": {
+    "svg": true,
+    "png": true
+  },
+  "vistoria": {
+    "svg": true,
+    "png": true
+  },
+  "cobranca": {
+    "svg": true,
+    "png": true
+  },
+  "campo": {
+    "svg": true,
+    "png": true
+  },
+  "loja": {
+    "svg": true,
+    "png": true
+  },
+  "validar": {
+    "svg": true,
+    "png": true
+  },
+  "chamado": {
+    "svg": true,
+    "png": true
+  },
+  "pix": {
+    "svg": true,
+    "png": true
+  }
+}

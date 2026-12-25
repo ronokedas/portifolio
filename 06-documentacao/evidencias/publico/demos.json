@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "gestao",
+    "width": 360,
+    "code": 200,
+    "title": "ERP 4D Gestão Completa • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1258
+  },
+  {
+    "slug": "vistoria",
+    "width": 360,
+    "code": 200,
+    "title": "Vistoria, Certificação e Documentos • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1479
+  },
+  {
+    "slug": "cobranca",
+    "width": 360,
+    "code": 200,
+    "title": "Atendimento, CRM e Cobrança • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1041
+  },
+  {
+    "slug": "campo",
+    "width": 360,
+    "code": 200,
+    "title": "Agendamento e Ordens de Serviço • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1549
+  },
+  {
+    "slug": "loja",
+    "width": 360,
+    "code": 200,
+    "title": "Loja, pedidos e Pix • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1031
+  },
+  {
+    "slug": "gestao",
+    "width": 1366,
+    "code": 200,
+    "title": "ERP 4D Gestão Completa • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1320
+  },
+  {
+    "slug": "vistoria",
+    "width": 1366,
+    "code": 200,
+    "title": "Vistoria, Certificação e Documentos • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1541
+  },
+  {
+    "slug": "cobranca",
+    "width": 1366,
+    "code": 200,
+    "title": "Atendimento, CRM e Cobrança • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1103
+  },
+  {
+    "slug": "campo",
+    "width": 1366,
+    "code": 200,
+    "title": "Agendamento e Ordens de Serviço • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1611
+  },
+  {
+    "slug": "loja",
+    "width": 1366,
+    "code": 200,
+    "title": "Loja, pedidos e Pix • Demonstração | 4D Tech - Sistemas",
+    "overflow": false,
+    "content": 1076
+  }
+]

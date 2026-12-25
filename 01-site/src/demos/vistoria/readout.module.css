@@ -1,0 +1,95 @@
+.root {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 90% 0, #193b7a, transparent 60%), var(--navy);
+  display: grid;
+  align-items: center;
+  padding: clamp(1rem, 5vw, 4rem);
+}
+.container {
+  width: min(100%, 34rem);
+  min-width: 0;
+  margin: auto;
+}
+.mark,
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.8rem 0;
+}
+.mark img {
+  object-fit: contain;
+  object-position: left;
+}
+.sheet {
+  padding: clamp(1.3rem, 5vw, 2.4rem);
+  background: white;
+  border-radius: 1.4rem;
+  box-shadow: 0 1rem 4rem #0002;
+  border-top: 5px solid var(--cyan);
+  margin: 0.7rem 0;
+}
+.sheet h1 {
+  font: 700 clamp(1.85rem, 6vw, 2.5rem)/1.1 var(--display);
+  letter-spacing: -0.04em;
+  margin: 0.9rem 0;
+}
+.sheet p {
+  line-height: 1.65;
+  color: #435773;
+}
+.sheet dl {
+  border-top: 1px solid #d9e2ee;
+  margin: 1.4rem 0;
+}
+.sheet dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #d9e2ee;
+}
+.sheet dt {
+  color: #445874;
+}
+.sheet dd {
+  margin: 0;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #1849b1;
+}
+.pill svg,
+.action svg {
+  flex: none;
+}
+.action {
+  padding: 0.9rem 1rem;
+  margin-top: 1.2rem;
+  border-radius: 0.8rem;
+  text-decoration: none;
+  font-weight: 750;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  background: var(--blue);
+  color: white;
+}
+.action:hover {
+  background: #1741bc;
+}
+.back:hover {
+  text-decoration: underline;
+}

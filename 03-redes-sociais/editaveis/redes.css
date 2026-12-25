@@ -1,0 +1,81 @@
+.social .logo{width:250px}
+.social header{top:78px}
+.social footer{bottom:71px}
+.social .serial{font-size:27px;letter-spacing:.06em}
+.social .flow{gap:18px}
+.social .copy{position:absolute;top:228px;left:7%;right:7%}
+.social .overline{font-size:27px;letter-spacing:.06em}
+.social h1{font-size:101px;margin:35px 0 0}
+.social p{color:var(--soft);font-size:43px;font-weight:550;line-height:1.34;letter-spacing:-.024em;text-wrap:pretty}
+.social .intro{max-width:870px;margin-top:37px}
+.social .art{width:735px;right:-3%;bottom:9%}
+.social .aside{position:absolute;left:7%;bottom:18%;font-size:30px;font-weight:700;border-left:4px solid var(--ink);padding-left:21px;line-height:1.26;color:var(--ink)}
+.social .ornament{position:absolute;bottom:16%;right:7%;display:grid;place-items:center;width:283px;height:234px;transform:skew(-11deg);background:var(--blue);box-shadow:12px 12px var(--navy),14px 14px var(--ink),26px 26px var(--navy),28px 28px var(--ink);color:white}
+.ornament svg{width:55%;transform:skew(11deg)}
+.paper .ornament{box-shadow:12px 12px white,14px 14px var(--blue),26px 26px white,28px 28px var(--blue)}
+.blue .ornament{background:var(--navy);box-shadow:12px 12px var(--blue),14px 14px white,26px 26px var(--blue),28px 28px white}
+.social .motif{position:absolute;left:7%;bottom:19%;font:700 25px/1.3 var(--title);letter-spacing:.055em;color:var(--ink);text-transform:uppercase}
+.social .motif:before{content:"";width:110px;height:21px;display:block;margin:0 0 25px 5px;transform:skew(-25deg);background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 17px)}
+.blue .copy{right:8%}
+.blue .overline{color:white}
+.social .beam{right:-22%}
+.social.chapters .art{bottom:10%;width:640px}
+.social.chapters h1{font-size:92px}
+.social.request .whats{display:inline-flex;align-items:center;gap:18px;font:700 64px/1.05 var(--title);letter-spacing:-.045em;border-bottom:4px solid var(--cyan);padding:20px 0}
+.social.request .contact{position:absolute;bottom:20%;left:7%}
+.social.request .art{right:-18%;bottom:13%;width:580px}
+.social.request .intro{max-width:815px}
+.social.product .copy{top:202px}
+.social.product h1{font-size:65px;margin:24px 0 0}
+.social.product p{font-size:35px;margin-top:19px}
+.social.product .result{position:absolute;bottom:15%;left:7%;right:7%;display:flex;align-items:flex-start;gap:22px}
+.social.product .result p{margin:0;font-size:36px;font-weight:720;color:var(--navy)}
+.social.product .result svg{width:50px;flex:0 0 auto;margin-top:6px;color:var(--blue)}
+.social.product figure{position:absolute;left:7%;width:86%;height:517px;top:487px;display:grid;place-items:center}
+.social.product figure img{width:100%;height:517px;object-fit:contain}
+.social.product footer{font-size:21px}
+.social.product .overline{font-size:25px}
+.social.post .copy{top:193px}
+.social.post h1{font-size:90px}
+.social.post p{font-size:39px;max-width:755px;margin-top:30px}
+.social.post .art{width:500px;bottom:10%;right:0}
+.social.post .motif{bottom:23%}
+.social.story .copy{top:485px}
+.social.story header{top:310px}
+.social.story footer{bottom:320px}
+.social.story .art{bottom:19%;width:730px}
+.social.story .motif{bottom:26%}
+.social.story .intro{max-width:805px}
+.social.story h1{font-size:111px}
+.avatar,.highlight{display:flex;align-items:center;justify-content:center}
+.avatar .symbol{width:65%}
+.avatar .beam{right:-15%;opacity:.5}
+.highlight .badge{display:grid;place-items:center;width:625px;height:547px;background:var(--blue);transform:skew(-11deg);border:6px solid var(--cyan);border-radius:65px}
+.highlight .badge svg{transform:skew(11deg);width:55%}
+.highlight .beam{right:-14%}
+.highlight .texture{mask-image:none}
+.banner .brand{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.65em;font-size:var(--size);white-space:nowrap}
+.banner .brand img{width:4.1em}
+.banner h1{font-size:1em;border-left:2px solid var(--edge);padding-left:.6em;line-height:1.06}
+.banner .art{width:31%;right:-8%;top:50%;transform:translateY(-50%)}
+.banner .beam{width:26%;right:-7%}
+.banner .texture{mask-image:none}
+.banner .slash{width:13%;height:200%;top:-42%;left:-8%;background:var(--blue);transform:skew(-24deg);position:absolute;box-shadow:inset -4px 0 var(--cyan)}
+.banner.facebook .brand{font-size:34px;left:51%;top:43%}
+.banner.linkedin .brand{left:54%;font-size:59px}
+.banner.youtube .brand{font-size:91px}
+.catalog{background:linear-gradient(142deg,#fefefe 15%,#e6ecff 80%);display:grid;place-items:center}
+.catalog .screen{width:92%;position:relative;overflow:hidden;padding:13px;border-radius:22px;background:var(--navy);box-shadow:0 30px 59px #18367436}
+.catalog .screenshot{border-radius:11px;box-shadow:none}
+.catalog .beam{background:linear-gradient(165deg,#53ddff 0,#2656f6 75%);opacity:.73;right:-6%}
+.catalog .texture{mask-image:none;opacity:.28}
+.social.request .whats{white-space:nowrap}
+.social.request .whats svg{width:1.05em;height:.8em;color:var(--cyan)}
+.social.request .contact{bottom:23%}
+.social.request .art{right:-14%;bottom:11%}
+.social.post header,.social.post .copy,.social.post .motif,.social.post footer{left:14%;right:14%}
+.social.post .intro{font-size:36px}
+.social.post .art{width:435px;bottom:12%;right:1%}
+.social.product figure img{width:auto;height:auto;max-width:100%;max-height:517px;object-fit:contain}
+.social:not(.product) footer span:first-child{font-size:26px;text-transform:none;letter-spacing:0}
+.social.post footer span:first-child{font-size:24px}

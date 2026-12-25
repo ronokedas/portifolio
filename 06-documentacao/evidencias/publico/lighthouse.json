@@ -1,0 +1,62 @@
+[
+  {
+    "device": "mobile",
+    "run": 1,
+    "performance": 93,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100,
+    "LCP": 1858.0505000000003,
+    "CLS": 0
+  },
+  {
+    "device": "mobile",
+    "run": 2,
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100,
+    "LCP": 2093.4195,
+    "CLS": 0
+  },
+  {
+    "device": "mobile",
+    "run": 3,
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100,
+    "LCP": 2090.572,
+    "CLS": 0
+  },
+  {
+    "device": "desktop",
+    "run": 1,
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100,
+    "LCP": 548.7475,
+    "CLS": 0.003738550696086157
+  },
+  {
+    "device": "desktop",
+    "run": 2,
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100,
+    "LCP": 541.8765,
+    "CLS": 0.003738550696086157
+  },
+  {
+    "device": "desktop",
+    "run": 3,
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100,
+    "LCP": 536.9205,
+    "CLS": 0.003738550696086157
+  }
+]

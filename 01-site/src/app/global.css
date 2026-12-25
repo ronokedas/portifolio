@@ -1,0 +1,79 @@
+:root {
+  --ink: #101b35;
+  --blue: #2355ed;
+  --navy: #08152b;
+  --muted: #55657c;
+  --cyan: #53ddff;
+  --wa: #38e791;
+  --paper: #f3f6fc;
+  --display: "Space Grotesk Variable", "Manrope Variable", Arial, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    16px/1.55 "Manrope Variable",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Manrope Variable", Arial, sans-serif;
+}
+button,
+input,
+textarea,
+select {
+  font-size: inherit;
+}
+a,
+button {
+  touch-action: manipulation;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+}
+img {
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #078bff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px white;
+}
+html {
+  scroll-padding-top: 95px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

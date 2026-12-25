@@ -1,0 +1,38 @@
+name: portfolio4d
+services:
+  portfolio4d-site:
+    image: portfolio4d-site:${RELEASE:-local}
+    build: .
+    restart: unless-stopped
+    env_file: .env.server
+    ports:
+      - "127.0.0.1:43871:3000"
+    volumes:
+      - db:/data
+    networks:
+      - interno
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    cpus: 1.25
+    mem_limit: 768m
+    pids_limit: 100
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/portifolio/api/saude').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 6s
+      start_period: 12s
+      retries: 3
+networks:
+  interno:
+    internal: true
+  proxy:
+    name: ${PROXY_NETWORK:?Defina a rede externa do proxy}
+    external: true
+volumes:
+  db:

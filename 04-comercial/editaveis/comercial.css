@@ -1,0 +1,79 @@
+.deck{padding:0 55px}
+.deck header,.deck footer{left:55px;right:55px;font-size:18px}
+.deck header{top:48px}
+.deck .logo{width:188px}
+.deck footer{bottom:43px;padding-top:21px}
+.deck .overline,.deck .label{font-size:21px}
+.deck h1{font-size:77px}
+.deck h2{font-size:61px}
+.deck p{font-size:29px;color:var(--soft);text-wrap:pretty}
+.opening .logo,.closing .logo{width:246px}
+.opening h1{margin:152px 0 30px;font-size:83px}
+.opening p{max-width:580px;font-size:31px}
+.opening .art{width:613px;right:-18px;bottom:67px}
+.opening .axis{position:absolute;top:562px;font:700 23px/1.35 var(--title);letter-spacing:.02em}
+.axis i{display:block;width:2px;height:108px;background:linear-gradient(var(--cyan),transparent);margin:20px 0}
+.deck .qr{width:155px;flex:0 0 auto}
+.deck .tap{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.deck .button{font:700 26px/1.1 var(--title);letter-spacing:-.035em;padding:15px 24px;background:var(--blue);color:white}
+.button svg{color:white}
+.deck .cta{position:absolute;bottom:43px;left:55px;right:55px}
+.deck .cta small{display:block;font:600 20px/1.3 Manrope;margin-top:14px;color:var(--soft)}
+.deck .topic{margin:144px 0 35px}
+.deck .rule{display:grid;grid-template-columns:82px 1fr;gap:16px;align-items:start;padding:24px 0;border-top:2px solid var(--edge)}
+.rule h3{font-size:37px;margin-bottom:9px;letter-spacing:-.038em}
+.rule .idx{font:500 38px/1 var(--title);letter-spacing:-.04em;color:var(--ink)}
+.rule p{font-size:26px}
+.rules .rule{min-height:158px;padding:19px 0}
+.team .intro{margin:148px 0 36px;max-width:687px}
+.team .art{width:269px;right:-32px;bottom:98px;opacity:.85}
+.team .rule{padding:25px 0}
+.team .rule p{font-size:28px}
+.team .teamLink{position:absolute;bottom:157px;left:55px;border-bottom:2px solid var(--cyan);padding-bottom:10px;color:var(--cyan);font-weight:700;font-size:25px}
+.team .beam{right:-25%;opacity:.25}
+.deck.demo h2{margin-top:133px;font-size:51px;letter-spacing:-.05em}
+.demo .task{margin-top:17px;font-size:26px}
+.demo figure{position:absolute;top:281px;left:55px;width:690px;height:385px;display:flex;align-items:center;justify-content:center}
+.demo figure img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.demo .tap{bottom:34px;align-items:flex-end;border-top:2px solid var(--edge);padding-top:17px}
+.demo .tap .qr{width:173px;align-self:flex-end}
+.demo .tap p{font-size:26px;font-weight:700;color:var(--navy);margin-bottom:22px}
+.demo .tap .label{margin-bottom:13px;font-size:18px}
+.demo .tap small{font-size:18px;margin-top:12px}
+.demo .serial{font-size:18px}
+.closing h1{margin:166px 0 30px}
+.closing p{max-width:580px}
+.closing .tap{margin-top:76px;justify-content:start;gap:38px}
+.closing .qr{width:221px}
+.closing .overline{font-size:18px}
+.closing .tel{font:700 43px/1.5 var(--title);letter-spacing:-.05em}
+.closing .web{font:600 27px/1.5 var(--title);border-bottom:2px solid var(--cyan)}
+.closing .address{position:absolute;bottom:134px;left:55px;font-size:23px}
+.closing .beam{right:-24%}
+.card{background-repeat:no-repeat;width:96mm;height:56mm;font-size:9pt;padding:7.5mm}
+.card header,.card footer{left:7.5mm;right:7.5mm;letter-spacing:.045em;font-size:7pt}
+.card .logo{width:37mm}
+.card header{top:8mm}
+.card .art{width:56mm;bottom:7.5mm;right:-4mm}
+.card h1{margin-top:21.5mm;font-size:16pt}
+.card .frontWeb{position:absolute;left:7.5mm;bottom:7mm;font:500 8.8pt var(--title);letter-spacing:-.025em}
+.card.paper .logo{width:25mm;margin-bottom:4mm}
+.card h2{font-size:12.2pt;letter-spacing:-.045em}
+.card p{font:500 8.1pt/1.4 Manrope;margin-top:.8mm}
+.card .tel{display:block;font:700 10pt/1.5 var(--title);letter-spacing:-.025em}
+.card .qr{position:absolute;right:7mm;top:10mm;width:28mm;height:28mm;padding:0}
+.card .overline{position:absolute;right:7mm;top:39.5mm;font-size:6.9pt;letter-spacing:.045em;width:28mm;justify-content:center}
+.card .backLinks{position:absolute;top:34.2mm;left:7.5mm;font:600 8.8pt/1.35 var(--title);letter-spacing:-.018em}
+.card .stripe{position:absolute;right:0;top:0;width:4mm;height:100%;background:var(--blue)}
+.card .backLinks .tel{color:var(--blue);margin-top:.35mm}
+.card .backLinks span{display:block;margin-top:1mm}
+@media screen{.card{width:362.835px;height:211.654px}}
+
+.opening .beam{opacity:.4}
+.demo .tap .label svg{width:30px;height:22px}
+.demo .tap .label{margin-bottom:8px}
+.demo .tap p{line-height:1.24;margin-bottom:15px}
+.closing .beam{opacity:.5}
+
+.card .frontWeb{font-size:8.1pt}
+.closing .web{font-size:25px}
