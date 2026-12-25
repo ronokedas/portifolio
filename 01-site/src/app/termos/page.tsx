@@ -23,7 +23,8 @@ export default function Page() {
       <h2>O que chega à equipe</h2>
       <p>
         Ao pedir um orçamento pelo formulário, você envia uma solicitação à
-        equipe. Ao abrir um link do WhatsApp, você decide se vai enviar a
+        equipe e autoriza uma confirmação automática pelo WhatsApp no número
+        informado. Ao abrir um link do WhatsApp, você decide se vai enviar a
         mensagem. Quando oferecido, o teste de WhatsApp exige autorização
         específica para seu próprio número. É proibido cadastrar terceiros sem
         permissão ou tentar realizar disparos.

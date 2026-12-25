@@ -28,29 +28,23 @@ Falar no WhatsApp
 
 Fale direto com quem desenvolve.
 
-Demonstração interativa
+Teste real
 
-Contas a receber
+Simular cobrança
 
-•••
+Receba um teste no seu WhatsApp
 
-Fatura #1048
+Nome (opcional)
 
-Em aberto
+Seu WhatsApp com DDD
 
-R$ 480,00
+Site
 
-Saldo em aberto · Vence hoje
+Autorizo a 4D Tech a enviar uma única mensagem de teste para este número, que é meu.
 
-Registrar pagamento
+Uma mensagem automática, sem publicidade. Privacidade e cancelamento
 
-WhatsApp · Simulação
-
-Lembrete agendado para as 15h
-
-O cliente será avisado se a conta ficar em aberto.
-
-Teste com dados fictícios. Nenhuma mensagem será enviada.
+Receber teste no WhatsApp
 
 +10 anos
 
@@ -58,7 +52,7 @@ de programação
 
 4,7 de 5
 
-3 avaliações no Google · 25/12/26
+Avaliações no Google
 
 Desde 2017
 
@@ -250,7 +244,7 @@ Ver avaliações no Google
 
 4,7 / 5
 
-3 avaliações no Google em 25/12/2026
+Nota no Google em 25/12/2026
 
 R. Pres. Costa e Silva - Cidade Nova, Ananindeua - PA, 67130-545
 
@@ -290,7 +284,7 @@ ORÇAMENTO SOB MEDIDA
 
 Qual tarefa você quer simplificar?
 
-Conte o que está tomando tempo na sua empresa. Se preferir, fale diretamente com o Rosano.
+Escolha seu projeto e toque nas sugestões para montar o pedido. Ao enviar, você recebe uma confirmação automática no WhatsApp.
 
 Falar no WhatsApp
 
@@ -299,8 +293,6 @@ Seu projeto
 Etapa 1 de 3
 
 Que tipo de sistema você procura?
-
-Selecione uma opção
 
 Gestão integrada
 
@@ -352,6 +344,6 @@ Não inclua dados de clientes ou informações sigilosas.
 
 Nome · Seu WhatsApp com DDD
 
-Peço que a 4D Tech entre em contato pelo WhatsApp para tratar deste orçamento.
+Este número é meu. Autorizo a confirmação automática no WhatsApp e o contato da 4D Tech sobre este orçamento.
 
 Pedido registrado. Continuar no WhatsApp.

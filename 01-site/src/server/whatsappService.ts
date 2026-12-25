@@ -11,7 +11,7 @@ import {
 import type { Lead } from "./validation";
 import { demos, categorias, label } from "./options";
 
-const business = "5591989340275";
+export const business = "5591989340275";
 const home = "https://www.4dtech.com.br/portifolio";
 export type Result = {
   state:
@@ -23,10 +23,18 @@ export interface Gateway {
   send: (recipient: string, message: string) => Promise<Result>;
 }
 
-export function testMessage(demo: string) {
+function greeting(name: string) {
+  const first = name.trim().split(/\s+/)[0];
+  return first && /^\p{L}[\p{L}\p{M}'’-]{0,29}$/u.test(first)
+    ? "Olá, " + first + "!"
+    : "Olá!";
+}
+
+export function testMessage(demo: string, name = "") {
   return [
     "4D Tech - Sistemas",
-    "Olá! Este é o teste único de WhatsApp que você pediu no nosso portfólio.",
+    greeting(name) +
+      " Este é o teste único de WhatsApp que você pediu no nosso portfólio.",
     "Exemplo de automação: ao registrar um pagamento, o sistema cancela o lembrete de cobrança.",
     "Portfólio: " + home,
     "Demonstração: " +
@@ -43,7 +51,27 @@ export function outgoing(
   kind: "teste" | "aviso",
   id: number,
 ): [string, string] {
-  if (kind === "teste") return [lead.telefone, testMessage(lead.demo)];
+  if (kind === "teste") {
+    if (lead.finalidade === "teste")
+      return [lead.telefone, testMessage(lead.demo, lead.nome)];
+    const demo = Object.hasOwn(demos, lead.categoria) ? lead.categoria : "";
+    return [
+      lead.telefone,
+      [
+        "4D Tech - Sistemas",
+        greeting(lead.nome) + " Recebemos seu pedido de orçamento #" + id + ".",
+        "Projeto · " + label(categorias, lead.categoria),
+        "Assim que você enviou o formulário, nosso sistema registrou o pedido e gerou esta confirmação automática.",
+        "Rosano vai analisar sua solicitação. Para falar com ele agora, use o WhatsApp comercial https://wa.me/" +
+          business,
+        ...(demo
+          ? ["Experimente o sistema de exemplo " + home + "/demos/" + demo]
+          : []),
+        "Portfólio " + home,
+        "Se não foi você, bloqueie novos contatos em " + home + "/privacidade",
+      ].join("\n"),
+    ];
+  }
   const summary =
     lead.finalidade === "teste"
       ? "Teste único. Sem autorização para contato comercial."
@@ -87,28 +115,32 @@ export async function deliver(
   }
 }
 
-// Único ponto com acesso ao endereço do provedor. Revalidado imediatamente antes de cada chamada.
+// Autorização expressa do operador, independente da confirmação de recebimento.
+export function authorizedMode(
+  mode: "public" | "pilot",
+  env: NodeJS.ProcessEnv,
+) {
+  if (env.WHATSAPP_MODE !== mode) return false;
+  if (mode === "pilot") return env.WHATSAPP_OWNER_TEST === "1";
+  return (
+    env.WHATSAPP_OPERATOR_APPROVED === "1" &&
+    env.WHATSAPP_PILOT_CONFIRMED === "1" &&
+    env.TRUST_CADDY === "1" &&
+    env.PORTFOLIO_ORIGIN === "https://www.4dtech.com.br"
+  );
+}
+
 function endpoint(mode: "public" | "pilot") {
   if (
-    process.env.WHATSAPP_MODE !== mode ||
-    process.env.WHATSAPP_POLICY_OK !== "1" ||
+    !authorizedMode(mode, process.env) ||
     existsSync(databasePath() + ".stop") ||
     process.env.NODE_ENV === "test" ||
     process.env.NODE_TEST_CONTEXT
   )
     return null;
-  if (
-    mode === "public" &&
-    (process.env.WHATSAPP_PILOT_CONFIRMED !== "1" ||
-      process.env.TRUST_CADDY !== "1" ||
-      process.env.PORTFOLIO_ORIGIN !== "https://www.4dtech.com.br")
-  )
-    return null;
   try {
     const url = new URL(process.env.WHATSAPP_API_URL || "");
-    return ["https:", "http:"].includes(url.protocol) &&
-      !url.username &&
-      !url.password
+    return url.protocol === "https:" && !url.username && !url.password
       ? url
       : null;
   } catch {
@@ -130,7 +162,7 @@ async function post(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ number, message }),
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(mode === "pilot" ? 30000 : 8000),
       redirect: "error",
     }),
   );
@@ -161,7 +193,11 @@ export async function runPilot({ db, secret }: Store) {
       throw new Error("Piloto bloqueado.");
     db.prepare("INSERT INTO piloto VALUES(1,?,'enviando',NULL)").run(now);
   });
-  const result = await post("pilot", business, testMessage("cobranca"));
+  const result = await post(
+    "pilot",
+    business,
+    testMessage("cobranca", "Rosano"),
+  );
   db.prepare("UPDATE piloto SET estado=?,codigo=? WHERE unico=1").run(
     result.state,
     result.code ?? null,

@@ -2,18 +2,18 @@
 
 **25 de dezembro de 2026 · [Página pública](https://www.4dtech.com.br/portifolio)**
 
-O portfólio foi publicado com as cinco demonstrações, o formulário de orçamento, o painel privado e os links de conversa. **Aceite integral pendente** pela integração automática de WhatsApp. O serviço de mensagens compartilhado permanece inalterado. Não houve disparo real. O teste automático e os avisos ao responsável estão desligados. O botão de conversa abre uma mensagem para o visitante revisar e enviar.
+O teste real de WhatsApp e os avisos estão ativos. O piloto foi enviado uma única vez com resposta HTTP 200 e sucesso explícito da API. O titular confirmou o recebimento da mensagem com os links. O serviço de mensagens compartilhado permaneceu inalterado. A liberação da API existente foi autorizada pelo responsável, ciente do risco de restrição da conta.
 
 ## Evidências de execução
 
 | Verificação | Resultado |
 | --- | --- |
 | `npm run build`, `npm run typecheck`, `npm run lint` | Compilação, TypeScript e ESLint passaram. A aplicação também compilou em contêiner Linux ARM64 no servidor. |
-| `npm test` | 45 testes aprovados, sem falhas ou testes ignorados. Cobrem regras das cinco demos, opt-out, autenticação, falhas de serviço, duplicidade e restauração do banco. |
-| `npx playwright test --workers=3 --reporter=list --trace=off` | 69 de 69 testes passaram no servidor local otimizado. Os 23 cenários rodaram em Chromium, WebKit e Firefox. O menu móvel passou a responder a Esc mesmo sem foco no cabeçalho. |
+| `npm test` | 49 testes aprovados, sem falhas ou testes ignorados. Cobrem regras das cinco demos, opt-out, autenticação, falhas de serviço, duplicidade e restauração do banco. |
+| `npx playwright test --workers=3 --reporter=list --trace=off` | 72 de 72 testes passaram no servidor local otimizado. Os 24 cenários rodaram em Chromium, WebKit e Firefox. O menu móvel passou a responder a Esc mesmo sem foco no cabeçalho. | Depois dos ajustes visuais finais, os 12 testes da página inicial passaram novamente.
 | `node scripts/admin-check.mjs` | O teste isolado encontrou e permitiu corrigir a serialização das linhas do SQLite. Na versão corrigida passaram autenticação, exibição de pedido sintético, CSV, bloqueio em host público e logout. |
 | `npm audit` | Nenhuma vulnerabilidade conhecida retornada na consulta. O instalador avisou sobre o fim do suporte ao ESLint 9 usado no desenvolvimento. |
-| `node scripts/check.mjs` | Título, 39 links por tela, âncoras locais, fatura, lembrete, desfazer, FAQ e larguras em 360, 768, 1366 e 1920 px. [Conferência local](evidencias/local/conferencia.json) e [no domínio](evidencias/publico/conferencia.json). Sem itens fora da largura ou respostas HTTP de erro nessa sequência. |
+| `node scripts/check.mjs` | Título, 39 links locais no modo desligado e 40 no site ativo, âncoras locais, fatura, lembrete, desfazer, FAQ e larguras em 360, 768, 1366 e 1920 px. [Conferência local](evidencias/local/conferencia.json) e [no domínio](evidencias/publico/conferencia.json). Sem itens fora da largura ou respostas HTTP de erro nessa sequência. |
 | Verificação pública das cinco demos | Dez aberturas completas, com login preenchido em 360 e 1366 px. [Detalhes por tela](evidencias/publico/demos.json). Páginas de validação, chamado e Pix fictício responderam HTTP 200. |
 | Administração e formulários | Painel e API administrativa públicos responderam 404. O formulário público rejeitou pedido sem consentimento com HTTP 400. Submissões positivas testadas em ambiente local com dados sintéticos. |
 | QR e impressos | [Dez destinos](evidencias/qr.json) verificados nos dois formatos PNG e SVG por decodificação. Conferidos QR e links dos materiais, [dois PDFs e 42 peças sociais](../04-comercial/verificacao.md). |
@@ -23,7 +23,7 @@ O fluxo de aceite inclui as capturas de [venda](evidencias/demos/gestao-venda.pn
 
 ## Desempenho da página principal
 
-Mediana de três medições Lighthouse 13.9.1 por ambiente e perfil. Os arquivos de [laboratório local](evidencias/local/lighthouse.json) e [URL pública](evidencias/publico/lighthouse.json) registram as execuções válidas com o servidor disponível.
+Medições da publicação inicial, anteriores à ativação do formulário de WhatsApp. Mediana de três medições Lighthouse 13.9.1 por ambiente e perfil. Os arquivos de [laboratório local](evidencias/local/lighthouse.json) e [URL pública](evidencias/publico/lighthouse.json) registram as execuções válidas com o servidor disponível.
 
 | Ambiente | Desempenho | Acessibilidade | Boas práticas | SEO |
 | --- | ---: | ---: | ---: | ---: |
@@ -44,8 +44,14 @@ Foram comparados 19 destinos antes da ativação, depois dela e após estabiliza
 
 ## Limites e próximos controles
 
-A integração disponível se baseia em cliente web não oficial. Confirmar um canal compatível com a [política de mensagens](https://business.whatsapp.com/policy), as condições de início de conversa e o contrato de envio antes do piloto exclusivo para Rosano. Só habilitar o formulário após confirmação de recebimento. Enquanto isso, consultar os pedidos pelo painel privado. O carrossel que anuncia o teste deve aguardar a liberação. A alternativa de contato direto está no kit.
+A integração usa cliente web não oficial. A [política do WhatsApp](https://business.whatsapp.com/policy) e a disponibilidade do serviço podem mudar. Recomenda-se autenticar ou restringir o serviço de envio em uma alteração separada, após avaliar seus outros consumidores. O uso do portfólio exige consentimento e limita os disparos. A proteção do portfólio não se estende ao acesso direto ao serviço compartilhado.
 
 Navegadores emulados não substituem aparelho físico. Leitura por câmera de celular, prova de gráfica e perfil CMYK da gráfica, validação em cliente de e-mail, teste com leitores de tela e pesquisa com potenciais clientes não foram confirmados. A cobertura automatizada é por cenário, sem declaração de teste manual exaustivo de todos os controles ou de conformidade integral com WCAG. Dados de campo e taxa de conversão dependem de uso real.
 
-O perfil do Google foi conferido novamente no dia da publicação com nota 4,7 de 5 em três avaliações. A página encaminha às avaliações originais. A autorização dos autores para republicação não foi apresentada. Monograma utilizado até haver foto real e identificação da equipe autorizada.
+O perfil do Google foi conferido novamente no dia da publicação com nota 4,7 de 5. A interface mostra cinco estrelas com a última preenchida em 70%. A página encaminha às avaliações originais. A autorização dos autores para republicação não foi apresentada. Monograma utilizado até haver foto real e identificação da equipe autorizada.
+
+## Verificação após a ativação
+
+O banco manteve um único registro de piloto e passou na verificação de integridade. A sessão de mensagens permaneceu conectada. Os 19 destinos de controle mantiveram seus códigos HTTP, inclusive o 502 anterior. A configuração do proxy continuou idêntica.
+
+O site exibiu o teste real, a opção de simulação, a nota do Google sem contagem e o [preenchimento assistido de vistorias](evidencias/publico/sugestoes-vistoria.png) em 360, 768, 1366 e 1920 px. Os dois formulários recusaram envios sem autorização. Testes com transporte simulado verificaram o destino informado no orçamento, a confirmação, o aviso interno, a deduplicação, os limites e a persistência em caso de falha. O envio real foi o piloto ao titular. Nenhuma nova mensagem foi enviada pela equipe de testes a visitantes ou a cadastros anteriores.

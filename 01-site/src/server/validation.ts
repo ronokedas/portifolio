@@ -71,7 +71,8 @@ export function parseLead(data: Body, finalidade: Purpose) {
   ]);
   requireValid(data.site === "");
   requireValid(
-    data.consentimento === true && data.versao === "1",
+    data.consentimento === true &&
+      (data.versao === "1" || (quote && data.versao === "2")),
     "Confirme a autorização para este pedido.",
   );
   requireValid(

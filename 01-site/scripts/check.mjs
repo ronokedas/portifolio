@@ -25,7 +25,8 @@ for (const [width, height] of [
     if (r.status() >= 400) errors.push([r.status(), r.url().split("?")[0]]);
   });
   await p.goto(original, { waitUntil: "domcontentloaded", timeout: 35000 });
-  await p.locator(".receipt").waitFor();
+  await p.locator(".receipt, .instant").first().waitFor({ state: "attached" });
+  if (live) await p.locator(".instant").waitFor({state:"visible"});
   await p.evaluate(async () => {
     await document.fonts.ready;
     for (const i of document.images) {
@@ -45,35 +46,35 @@ for (const [width, height] of [
       .filter((a) => a.getBoundingClientRect().right > innerWidth + 1)
       .map((a) => a.innerText),
   }));
+  const toggle = p.getByRole("button", {
+    name: "Simular cobrança",
+    exact: true,
+  });
+  if (await toggle.isVisible()) await toggle.click();
   await p.locator(".scene button").click();
   await p.getByText("Lembrete cancelado").waitFor();
   // Capturas isoladas das seções sem repetir as barras fixas da tela completa.
   const sectionStyle =
     ".portfolio .nav,.portfolio .skip,.portfolio .float{visibility:hidden!important}";
-  await p
-    .locator(".scene")
-    .screenshot({
-      style: sectionStyle,
-      path: path + "pagamento-" + width + ".png",
-    });
+  await p.locator(".scene").screenshot({
+    style: sectionStyle,
+    path: path + "pagamento-" + width + ".png",
+  });
   await p.locator(".scene button").click();
-  await p
-    .locator("#demos")
-    .screenshot({
-      style: sectionStyle,
-      path: path + "sistemas-" + width + ".png",
-    });
-  await p
-    .locator("#orcamento")
-    .screenshot({
-      style: sectionStyle,
-      path: path + "orcamento-" + width + ".png",
-    });
+  await p.locator("#demos").screenshot({
+    style: sectionStyle,
+    path: path + "sistemas-" + width + ".png",
+  });
+  await p.locator("#orcamento").screenshot({
+    style: sectionStyle,
+    path: path + "orcamento-" + width + ".png",
+  });
   for (const e of await p.locator("summary").all()) {
     await e.click();
     await e.click();
   }
   if (width === 1366) {
+    if (await toggle.isVisible()) await p.getByRole("button", {name: "Teste real", exact: true}).click();
     await p.evaluate(() => {
       for (const x of document.querySelectorAll("details")) x.open = true;
     });
@@ -87,7 +88,7 @@ for (const [width, height] of [
           .map((t) => t.trim())
           .filter(Boolean)
           .join("\n\n") +
-        "\n\n## Orçamento e retorno\n\nO que você quer resolver?\n\nNão inclua dados de clientes ou informações sigilosas.\n\nNome · Seu WhatsApp com DDD\n\nPeço que a 4D Tech entre em contato pelo WhatsApp para tratar deste orçamento.\n\nPedido registrado. Continuar no WhatsApp.\n",
+        "\n\n## Orçamento e retorno\n\nO que você quer resolver?\n\nNão inclua dados de clientes ou informações sigilosas.\n\nNome · Seu WhatsApp com DDD\n\nEste número é meu. Autorizo a confirmação automática no WhatsApp e o contato da 4D Tech sobre este orçamento.\n\nPedido registrado. Continuar no WhatsApp.\n",
     );
   }
   const result = { width, height, errors, ...data };

@@ -19,7 +19,12 @@ import {
   type Body,
   type Lead,
 } from "./validation";
-import { outgoing, type Gateway, type Result } from "./whatsappService";
+import {
+  business,
+  outgoing,
+  type Gateway,
+  type Result,
+} from "./whatsappService";
 
 const timeZone = "America/Belem";
 const dateFormatter = new Intl.DateTimeFormat("en-CA", {
@@ -94,6 +99,7 @@ type Booking = {
   duplicate?: string;
   test: boolean;
   notify: boolean;
+  recipient?: string;
 };
 
 function book(
@@ -128,23 +134,18 @@ function book(
       notify: false,
     };
   }
-  if (test) {
-    if (!enabled)
-      throw new HttpError(
-        503,
-        "Teste automático indisponível. Use o WhatsApp comercial.",
-      );
-    if (
-      db
-        .prepare(
-          `SELECT 1 FROM leads l JOIN tentativas t ON t.lead=l.id
+  if (test && !enabled)
+    throw new HttpError(
+      503,
+      "Teste automático indisponível. Use o WhatsApp comercial.",
+    );
+  const pending = db
+    .prepare(
+      `SELECT 1 FROM leads l JOIN tentativas t ON t.lead=l.id
       WHERE phone_key=? AND tipo='teste' AND estado IN ('reservado','enviando','desconhecido')`,
-        )
-        .get(key)
-    ) {
-      throw blocked();
-    }
-  }
+    )
+    .get(key);
+  if (test && pending) throw blocked();
   const scope = lead.finalidade + ":" + key;
   if (
     !reserve(db, hash(secret, lead.finalidade + ":ip", ip), 5, HOUR, now) ||
@@ -179,18 +180,35 @@ function book(
   const attempt = db.prepare(
     "INSERT INTO tentativas(lead,tipo,estado) VALUES(?,?,?)",
   );
+  // No esquema v1, 'teste' é o envio ao titular e 'aviso' é o interno.
+  // A finalidade do pedido diferencia teste de confirmação de orçamento.
+  const requested = test || lead.versao === "2";
+  let recipient = "desligado";
   let notice = "desligado";
   if (enabled) {
-    const notify = reserve(db, "aviso:" + scope, 1, HOUR / 2, now);
-    if (!reserve(db, "global", 30, HOUR, now, Number(test) + Number(notify))) {
-      if (test) throw limited();
-      notice = "limite";
-    } else notice = notify ? "reservado" : "repetido";
+    if (requested) {
+      if (pending) recipient = "bloqueado";
+      else if (
+        reserve(db, "destino:" + key, 1, 90_000, now) &&
+        reserve(db, "destino-dia:" + key, 2, DAY, now) &&
+        reserve(db, hash(secret, "destino-ip", ip), 5, HOUR, now) &&
+        reserve(db, "global", 30, HOUR, now)
+      )
+        recipient = "reservado";
+      else recipient = "limite";
+      if (test && recipient !== "reservado") throw limited();
+    }
+    if (
+      lead.telefone === business ||
+      !reserve(db, "aviso:" + scope, 1, HOUR / 2, now)
+    )
+      notice = "repetido";
+    else notice = reserve(db, "global", 30, HOUR, now) ? "reservado" : "limite";
   }
   attempt.run(id, "aviso", notice);
-  if (test) attempt.run(id, "teste", "reservado");
-  else metric(store, now, "orcamento", lead.origem, lead.demo);
-  return { id, test, notify: notice === "reservado" };
+  if (requested) attempt.run(id, "teste", recipient);
+  if (!test) metric(store, now, "orcamento", lead.origem, lead.demo);
+  return { id, test, notify: notice === "reservado", recipient };
 }
 
 async function dispatch(
@@ -239,7 +257,11 @@ async function dispatch(
       id,
       kind,
     );
-    if (kind === "teste" && ["enviado", "aceito"].includes(outcome.state))
+    if (
+      kind === "teste" &&
+      lead.finalidade === "teste" &&
+      ["enviado", "aceito"].includes(outcome.state)
+    )
       metric(store, now, "teste", lead.origem, lead.demo);
   });
   return outcome.state;
@@ -249,7 +271,14 @@ function receipt(test: boolean, state: string) {
   if (!test)
     return {
       ok: true,
-      mensagem: "Orçamento registrado. A equipe da 4D Tech recebeu seu pedido.",
+      mensagem:
+        state === "enviado"
+          ? "Enviamos uma confirmação automática para o WhatsApp informado. Confira a mensagem com o número do seu pedido."
+          : state === "aceito"
+            ? "A confirmação está na fila de envio. Aguarde a mensagem no seu WhatsApp."
+            : ["enviando", "desconhecido", "reservado"].includes(state)
+              ? "Seu pedido está salvo, mas o envio pelo WhatsApp ainda não foi confirmado. Não precisa enviar o formulário de novo."
+              : "Seu pedido está salvo. Não enviamos a confirmação automática. Se preferir, fale com Rosano pelo WhatsApp.",
     };
   if (state === "enviado")
     return { ok: true, mensagem: "Enviado. Confira seu WhatsApp." };
@@ -287,9 +316,10 @@ export async function submit(
   );
   const { test, id, notify, duplicate } = booking;
   if (duplicate) return receipt(test, duplicate);
-  const state = test
-    ? await dispatch(store, gateway, lead, id, "teste", now)
-    : "registrado";
+  const state =
+    booking.recipient === "reservado"
+      ? await dispatch(store, gateway, lead, id, "teste", now)
+      : booking.recipient || "registrado";
   if (notify) {
     // O pedido já foi confirmado em disco. Mesmo se a gravação do aviso falhar, nunca reenviar.
     try {

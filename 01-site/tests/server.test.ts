@@ -15,6 +15,7 @@ import {
 } from "../src/server/db";
 import { parseLead, phone, type Purpose } from "../src/server/validation";
 import {
+  authorizedMode,
   deliver,
   whatsapp,
   runPilot,
@@ -215,6 +216,44 @@ test("matriz do provedor exige 2xx e confirmação no JSON e nunca guarda a resp
   );
 });
 
+test("autorização do titular permite apenas o piloto e não libera visitantes", () => {
+  const pilot = {
+    WHATSAPP_MODE: "pilot",
+    WHATSAPP_OWNER_TEST: "1",
+    NODE_ENV: "production",
+  } as const;
+  assert.equal(authorizedMode("pilot", pilot), true);
+  assert.equal(
+    authorizedMode("pilot", { ...pilot, WHATSAPP_OWNER_TEST: "0" }),
+    false,
+  );
+  assert.equal(authorizedMode("public", pilot), false);
+  const live = {
+    ...pilot,
+    WHATSAPP_MODE: "public",
+    TRUST_CADDY: "1",
+    PORTFOLIO_ORIGIN: "https://www.4dtech.com.br",
+  };
+  assert.equal(authorizedMode("pilot", live), false);
+  assert.equal(authorizedMode("public", live), false);
+  assert.equal(
+    authorizedMode("public", { ...live, WHATSAPP_OPERATOR_APPROVED: "1" }),
+    false,
+  );
+  assert.equal(
+    authorizedMode("public", { ...live, WHATSAPP_PILOT_CONFIRMED: "1" }),
+    false,
+  );
+  assert.equal(
+    authorizedMode("public", {
+      ...live,
+      WHATSAPP_OPERATOR_APPROVED: "1",
+      WHATSAPP_PILOT_CONFIRMED: "1",
+    }),
+    true,
+  );
+});
+
 test("modo desligado e piloto nunca acessam a rede na suíte", async () => {
   const store = memory();
   assert.equal(whatsapp.active(), false);
@@ -260,6 +299,78 @@ test("duas abas e novo envio de uma chave produzem no máximo uma mensagem e um 
   store.db.close();
 });
 
+const budget = () =>
+  parseLead(
+    {
+      ...payload(),
+      nome: "José Silva",
+      versao: "2",
+      categoria: "vistoria",
+      necessidade: "Descrição privada do projeto.",
+    },
+    "orcamento",
+  );
+test("orçamento envia confirmação ao número preenchido e aviso privado uma só vez", async () => {
+  const store = memory(),
+    { gateway, calls } = mock(),
+    data = budget();
+  const first = await submit(store, data, "ip", gateway, start);
+  assert.match(first.mensagem, /Enviamos uma confirmação automática/);
+  assert.deepEqual(
+    await submit(store, data, "ip", gateway, start + 1000),
+    first,
+  );
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0][0], data.telefone);
+  assert.match(
+    calls[0][1],
+    /^4D Tech - Sistemas\nOlá, José![\s\S]+#1[\s\S]+demos\/vistoria/,
+  );
+  assert.doesNotMatch(calls[0][1], /privada|Silva|127\.0\.0\.1/);
+  assert.equal(calls[1][0], "5591989340275");
+  assert.equal(list(store, {}, start).metrics.teste, undefined);
+  assert.equal(list(store, {}, start).rows[0].teste, "enviado");
+  await assert.rejects(
+    submit(store, lead(), "ip", gateway, start + 1000),
+    status(429),
+  );
+  store.db.close();
+});
+test("orçamento salvo com retorno honesto quando o envio não é confirmado", async () => {
+  for (const state of [
+    "falhou",
+    "desconhecido",
+    "aceito",
+    "desligado",
+  ] as const) {
+    const store = memory(),
+      { gateway, calls } = mock(async () => ({ state }));
+    const data = budget();
+    const receipt = await submit(store, data, "ip", gateway, start);
+    assert.ok(receipt.ok);
+    assert.doesNotMatch(receipt.mensagem, /Enviamos uma confirmação/);
+    assert.equal(count(store, "leads"), 1);
+    await submit(store, data, "ip", gateway, start + 1);
+    assert.equal(calls.length, 2);
+    store.db.close();
+  }
+});
+test("destinatário comercial recebe uma única mensagem e consentimento antigo não gera confirmação", async () => {
+  const store = memory(),
+    { gateway, calls } = mock();
+  await submit(
+    store,
+    { ...budget(), telefone: "5591989340275" },
+    "ip",
+    gateway,
+    start,
+  );
+  assert.equal(calls.length, 1);
+  await submit(store, lead("orcamento"), "ip", gateway, start + 1000);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1][0], "5591989340275");
+  store.db.close();
+});
 test("bloqueio na gravação impede saída e reverte as reservas", async () => {
   const store = memory();
   const { gateway, calls } = mock();

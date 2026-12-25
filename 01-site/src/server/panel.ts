@@ -163,7 +163,7 @@ export function exportContacts(store: Store, data: unknown, now = Date.now()) {
     purge(db, now);
     const rows = db.prepare(contacts).iterate(...args);
     const lines = [
-      "ID;Nome;Telefone;Finalidade;Autorização;Origem;Demo;Categoria;Necessidade;Etapa;Criado (UTC);Atualizado (UTC);Teste;Aviso",
+      "ID;Nome;Telefone;Finalidade;Autorização;Origem;Demo;Categoria;Necessidade;Etapa;Criado (UTC);Atualizado (UTC);Envio ao solicitante;Aviso",
     ];
     for (const row of rows) {
       lines.push(

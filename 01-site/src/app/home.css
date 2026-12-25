@@ -474,6 +474,44 @@
 .proof a:hover b {
   color: var(--blue);
 }
+.proof .google-grade,
+.google-stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.portfolio .google-stars {
+  --star-size: 17px;
+  gap: 2px;
+  flex-wrap: nowrap;
+  width: fit-content;
+}
+.score .google-stars {
+  --star-size: 26px;
+  margin: 12px 0;
+}
+.portfolio .google-stars svg {
+  display: block;
+  width: var(--star-size);
+  height: var(--star-size);
+  min-width: var(--star-size);
+  fill: currentColor;
+  color: #f5ab0a;
+  stroke-width: 1.2;
+  margin: 0;
+}
+.partial-star {
+  position: relative;
+}
+.google-stars .partial-star > svg {
+  color: #d8dfe9;
+}
+.partial-star > span {
+  position: absolute;
+  inset: 0 30% 0 0;
+  overflow: hidden;
+}
 .block {
   padding: clamp(72px, 7vw, 115px) 0;
 }
@@ -813,7 +851,7 @@
   font-weight: 700;
   margin-bottom: 20px;
 }
-.form :is(input:not([type="checkbox"]), select, textarea) {
+.form :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
   display: block;
   min-width: 0;
   background: white;
@@ -898,10 +936,157 @@
   color: #9f3314;
   margin-top: 15px;
 }
-.form.thanks small,
-.instant,
-.instant h3 {
+.form.thanks small {
   margin-block: 16px;
+}
+.hero-demo {
+  width: min(100%, 470px);
+  min-width: 0;
+  justify-self: center;
+}
+.demo-loading {
+  min-height: 515px;
+  display: grid;
+  place-items: center;
+  color: #d6e6ff;
+}
+@media (max-width: 1100px) {
+  .portfolio .float.clear-form {
+    visibility: hidden;
+  }
+}
+.hero-demo .scene {
+  margin: 24px auto 0;
+}
+.demo-switch {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  padding: 4px;
+  background: #071831aa;
+  border: 1px solid #99cfff50;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+.demo-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 12px;
+  color: #e6f0ff;
+  background: transparent;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.demo-switch button[aria-pressed="true"] {
+  background: #b3f4e0;
+  color: #063e39;
+}
+.hero-demo .form {
+  padding: clamp(18px, 2vw, 28px);
+}
+.hero-demo .form h3 {
+  margin-bottom: 18px;
+  font-size: clamp(21px, 1.8vw, 25px);
+}
+.instant label {
+  margin-bottom: 12px;
+}
+.instant .formbar {
+  margin-top: 16px;
+}
+.hero-demo .btn {
+  width: 100%;
+}
+.pick {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.pick legend {
+  font-size: 16px;
+  font-weight: 750;
+  margin-bottom: 10px;
+  padding: 0;
+}
+.project-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.project-options label,
+.suggestions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #c7d3e6;
+  border-radius: 10px;
+  min-height: 46px;
+  margin: 0;
+  background: #f8faff;
+  color: #1c3251;
+  cursor: pointer;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.project-options input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #184de0;
+}
+.project-options label:has(:checked),
+.suggestions button[aria-pressed="true"] {
+  color: #143fab;
+  background: #eaf1ff;
+  border-color: #2355ec;
+}
+.project-options label:hover,
+.suggestions button:hover {
+  border-color: #2355ec;
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+.suggestions button {
+  border-radius: 24px;
+  padding: 9px 14px;
+  min-height: 42px;
+}
+.suggestions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 500px), (min-width: 731px) and (max-width: 960px) {
+  .project-options label {
+    padding: 8px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .demo-switch button {
+    font-size: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .proof .google-grade {
+    gap: 3px;
+  }
+  .proof .google-stars {
+    --star-size: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .project-options {
+    grid-template-columns: 1fr;
+  }
 }
 .portfolio footer {
   padding: 62px 0 32px;

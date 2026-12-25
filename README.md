@@ -2,9 +2,11 @@
 
 [Experimentar o portfólio](https://www.4dtech.com.br/portifolio) · [Apresentação comercial](04-comercial/apresentacao-comercial.pdf) · [Manual técnico](06-documentacao/README.md)
 
+[Teste o WhatsApp](https://www.4dtech.com.br/portifolio#teste) ou [monte um orçamento com sugestões editáveis](https://www.4dtech.com.br/portifolio?demo=vistoria#orcamento). Os envios reais exigem autorização para o próprio número.
+
 Cinco sistemas interativos com empresas e movimentações fictícias. Entre com os exemplos preenchidos e troque de perfil para ver como uma ação muda a rotina de outra pessoa.
 
-![Página inicial](06-documentacao/evidencias/local/inicio-1366.png)
+![Página inicial](06-documentacao/evidencias/publico/inicio-1366.png)
 
 | Sistema | O que experimentar |
 | --- | --- |

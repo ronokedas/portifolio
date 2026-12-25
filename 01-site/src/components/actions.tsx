@@ -65,7 +65,7 @@ export function Chat({
   return (
     <a
       className={kind}
-      aria-label={kind === "float" ? "Falar no WhatsApp" : undefined}
+      aria-label={kind.startsWith("float") ? "Falar no WhatsApp" : undefined}
       href={whatsapp(subject)}
       target="_blank"
       rel="noopener noreferrer"
@@ -267,6 +267,92 @@ const options = [
   { slug: "web", name: "Sistema web" },
   { slug: "outro", name: "Outro projeto" },
 ];
+const suggestions: Record<string, [string, string][]> = {
+  gestao: [
+    ["Estoque", "Quero controlar as entradas e saídas do estoque."],
+    ["Vendas", "Preciso registrar as vendas e emitir pedidos."],
+    ["Financeiro", "Quero acompanhar as contas a pagar e a receber."],
+  ],
+  vistoria: [
+    [
+      "Checklist digital",
+      "Quero preencher checklists de vistoria pelo celular.",
+    ],
+    [
+      "Fotos e assinatura",
+      "Preciso anexar fotos e coletar a assinatura do cliente.",
+    ],
+    ["Laudos em PDF", "Quero gerar laudos em PDF automaticamente."],
+    ["Certificado com QR Code", "Preciso validar certificados por QR Code."],
+  ],
+  cobranca: [
+    ["Lembretes", "Quero automatizar lembretes de vencimento pelo WhatsApp."],
+    [
+      "Baixa automática",
+      "Preciso cancelar a cobrança assim que o cliente pagar.",
+    ],
+    [
+      "Atendimento",
+      "Quero organizar as conversas e o histórico de cada cliente.",
+    ],
+  ],
+  campo: [
+    ["Agenda", "Quero distribuir visitas entre os técnicos da equipe."],
+    [
+      "Ordem de serviço",
+      "Preciso abrir e concluir ordens de serviço pelo celular.",
+    ],
+    ["Comprovante", "Quero enviar o comprovante da visita ao cliente."],
+  ],
+  loja: [
+    ["Catálogo", "Quero mostrar meus produtos e receber pedidos online."],
+    ["Pix", "Preciso confirmar pagamentos por Pix."],
+    ["Entregas", "Quero acompanhar os pedidos até a entrega."],
+  ],
+  automacao: [
+    ["WhatsApp", "Quero enviar confirmações e avisos pelo WhatsApp."],
+    [
+      "Planilhas",
+      "Preciso atualizar as planilhas sem digitar os dados duas vezes.",
+    ],
+    ["Integração", "Quero conectar os sistemas que já utilizo."],
+  ],
+  ia: [
+    ["Atendimento", "Quero responder dúvidas com base no meu catálogo."],
+    ["Documentos", "Preciso extrair informações de documentos."],
+    ["Triagem", "Quero classificar as solicitações da equipe."],
+  ],
+  app: [
+    [
+      "Área do cliente",
+      "Quero que meus clientes acompanhem solicitações pelo aplicativo.",
+    ],
+    [
+      "Uso interno",
+      "Preciso de um aplicativo para minha equipe registrar tarefas.",
+    ],
+    [
+      "Modo offline",
+      "Quero trabalhar mesmo sem internet e sincronizar depois.",
+    ],
+  ],
+  web: [
+    ["Portal", "Quero criar um portal com login para meus clientes."],
+    ["Painel", "Quero acompanhar os indicadores da empresa em tempo real."],
+    ["Agendamento", "Preciso receber agendamentos online."],
+  ],
+  outro: [
+    ["Organizar processos", "Preciso organizar as tarefas da minha equipe."],
+    [
+      "Substituir planilhas",
+      "Quero substituir minhas planilhas por um sistema.",
+    ],
+    [
+      "Avaliar uma ideia",
+      "Quero conversar sobre a viabilidade de um novo projeto.",
+    ],
+  ],
+};
 function listenSelection(update: () => void) {
   window.addEventListener("popstate", update);
   return () => window.removeEventListener("popstate", update);
@@ -280,25 +366,97 @@ function useChosen() {
   const slug = new URLSearchParams(query).get("demo");
   return products.find((p) => p.slug === slug)?.slug || "";
 }
+export function HeroDemo() {
+  const [active, enable] = useState<boolean | null>(null);
+  const [billing, showBilling] = useState(false);
+  useEffect(() => {
+    fetch(base + "/api/teste-whatsapp", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    })
+      .then((r) => r.json())
+      .then((data) => enable(data.ativo === true))
+      .catch(() => enable(false));
+  }, []);
+  if (active === null)
+    return (
+      <div className="hero-demo demo-loading" role="status">
+        Preparando demonstração…
+      </div>
+    );
+  if (!active) return <Sample />;
+  return (
+    <div className="hero-demo">
+      <div
+        className="demo-switch"
+        role="group"
+        aria-label="Escolha como experimentar"
+      >
+        <button
+          type="button"
+          aria-pressed={!billing}
+          onClick={() => showBilling(false)}
+        >
+          <ZapIcon /> Teste real
+        </button>
+        <button
+          type="button"
+          aria-pressed={billing}
+          onClick={() => showBilling(true)}
+        >
+          <ReceiptText size={18} /> Simular cobrança
+        </button>
+      </div>
+      <div hidden={billing}>
+        <ContactForm test />
+      </div>
+      <div hidden={!billing}>
+        <Sample />
+      </div>
+    </div>
+  );
+}
+export function FloatingContact() {
+  const [overlap, hide] = useState(false);
+  useEffect(() => {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      hide(visible.size > 0);
+    });
+    document
+      .querySelectorAll(".intro, #orcamento")
+      .forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <Chat kind={overlap ? "float clear-form" : "float"}>
+      <ZapIcon />
+    </Chat>
+  );
+}
 export function ContactForm({ test = false }: { test?: boolean }) {
   const [step, move] = useState(test ? 3 : 1),
     [category, choose] = useState(""),
     [need, describe] = useState(""),
+    [name, setName] = useState(""),
     [number, phone] = useState(""),
     [pending, wait] = useState(false),
-    [response, set] = useState<Result>(),
-    [active, enable] = useState(false);
+    [response, set] = useState<Result>();
   const requestId = useRef(""),
     demo = useChosen(),
     subject = options.find((p) => p.slug === (category || demo))?.name;
-  useEffect(() => {
-    if (test)
-      fetch(base + "/api/teste-whatsapp")
-        .then((r) => r.json())
-        .then((data) => enable(data.ativo === true))
-        .catch(() => {});
-  }, [test]);
   const current = category || demo;
+  const choices = suggestions[current] || suggestions.outro;
+  function editSuggestion(sentence: string) {
+    const next = need.includes(sentence)
+      ? need.replace(sentence, "").replace(/ {2,}/g, " ").trim()
+      : [need.trim(), sentence].filter(Boolean).join(" ");
+    if (next.length <= 600) describe(next);
+  }
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (pending) return;
@@ -316,7 +474,7 @@ export function ContactForm({ test = false }: { test?: boolean }) {
       consentimento: data.has("ok"),
       site: data.get("site"),
       origem: demo ? "demo" : test ? "inicio" : "orcamento",
-      versao: "1",
+      versao: test ? "1" : "2",
       demo: demo || undefined,
       id: requestId.current,
       ...(test ? {} : { categoria: current, necessidade: need }),
@@ -324,7 +482,6 @@ export function ContactForm({ test = false }: { test?: boolean }) {
     set(r);
     wait(false);
   }
-  if (test && !active) return null;
   if (response?.ok)
     return (
       <div className="form thanks" role="status">
@@ -349,7 +506,9 @@ export function ContactForm({ test = false }: { test?: boolean }) {
             <a href="#avaliacoes">Avalie sua experiência no Google</a>.
           </p>
         ) : (
-          <small>Revise a mensagem e toque em enviar no WhatsApp.</small>
+          <small>
+            Use o botão se quiser acrescentar alguma informação ao pedido.
+          </small>
         )}
       </div>
     );
@@ -372,37 +531,71 @@ export function ContactForm({ test = false }: { test?: boolean }) {
         </div>
       )}
       {step === 1 && (
-        <label>
-          Que tipo de sistema você procura?
-          <select
-            name="category"
-            required
-            value={current}
-            onChange={(e) => choose(e.target.value)}
-          >
-            <option value="">Selecione uma opção</option>
+        <fieldset className="pick">
+          <legend>Que tipo de sistema você procura?</legend>
+          <div className="project-options">
             {options.map((o) => (
-              <option key={o.slug} value={o.slug}>
-                {o.name}
-              </option>
+              <label key={o.slug}>
+                <input
+                  type="radio"
+                  name="category"
+                  required
+                  checked={current === o.slug}
+                  value={o.slug}
+                  onChange={() => choose(o.slug)}
+                />
+                <span>{o.name}</span>
+              </label>
             ))}
-          </select>
-        </label>
+          </div>
+        </fieldset>
       )}
       {step === 2 && (
-        <label>
-          O que você quer resolver?
-          <textarea
-            rows={4}
-            minLength={5}
-            maxLength={600}
-            value={need}
-            onChange={(e) => describe(e.target.value)}
-            required
-            placeholder="Ex. Quero organizar os pedidos que chegam pelo WhatsApp e atualizar o estoque automaticamente."
-          />
-          <small>Não inclua dados de clientes ou informações sigilosas.</small>
-        </label>
+        <>
+          <fieldset className="pick">
+            <legend>{subject}</legend>
+            <small>
+              Escolha uma ou mais opções para preencher o texto. Você pode
+              editar tudo depois.
+            </small>
+            <div className="suggestions">
+              {choices.map(([title, sentence]) => (
+                <button
+                  key={title}
+                  type="button"
+                  aria-pressed={need.includes(sentence)}
+                  disabled={
+                    !need.includes(sentence) &&
+                    (need.trim() + " " + sentence).length > 600
+                  }
+                  onClick={() => editSuggestion(sentence)}
+                >
+                  {need.includes(sentence) ? (
+                    <Check size={15} />
+                  ) : (
+                    <span aria-hidden="true">+</span>
+                  )}{" "}
+                  {title}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <label>
+            O que você quer resolver?
+            <textarea
+              rows={4}
+              minLength={5}
+              maxLength={600}
+              value={need}
+              onChange={(e) => describe(e.target.value)}
+              required
+              placeholder="Ex. Quero organizar os pedidos que chegam pelo WhatsApp e atualizar o estoque automaticamente."
+            />
+            <small>
+              Não inclua dados de clientes ou informações sigilosas.
+            </small>
+          </label>
+        </>
       )}
       {step === 3 && (
         <>
@@ -418,6 +611,9 @@ export function ContactForm({ test = false }: { test?: boolean }) {
             <input
               autoComplete="given-name"
               name="nome"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              disabled={pending}
               required={!test}
               minLength={test ? 1 : 2}
               maxLength={80}
@@ -429,6 +625,7 @@ export function ContactForm({ test = false }: { test?: boolean }) {
               autoComplete="tel"
               name="telefone"
               type="tel"
+              disabled={pending}
               value={number}
               placeholder="(91) 90000-0000"
               required
@@ -438,16 +635,17 @@ export function ContactForm({ test = false }: { test?: boolean }) {
           </label>
           <Honey />
           <label className="agree">
-            <input type="checkbox" name="ok" required />
+            <input type="checkbox" name="ok" disabled={pending} required />
             <span>
               {test
                 ? "Autorizo a 4D Tech a enviar uma única mensagem de teste para este número, que é meu."
-                : "Peço que a 4D Tech entre em contato pelo WhatsApp para tratar deste orçamento."}
+                : "Este número é meu. Autorizo a confirmação automática no WhatsApp e o contato da 4D Tech sobre este orçamento."}
             </span>
           </label>
           <small>
-            Seu pedido será registrado para a equipe da 4D Tech. Sem mensagens
-            de marketing.{" "}
+            {test
+              ? "Uma mensagem automática, sem publicidade."
+              : "Os dados ficam com a equipe da 4D Tech. Sem publicidade."}{" "}
             <a href={base + "/privacidade"} target="_blank" rel="noopener">
               Privacidade e cancelamento
             </a>

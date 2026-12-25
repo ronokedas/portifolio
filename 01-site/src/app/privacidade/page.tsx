@@ -42,16 +42,17 @@ export default function Page() {
         Para preparar o orçamento solicitado por você, registramos seu nome,
         telefone, categoria, descrição, origem, data e hora. A base é a
         realização de procedimentos preliminares à contratação a seu pedido. O
-        retorno é restrito ao assunto informado. Evite incluir informações
-        sigilosas.
+        retorno inclui uma confirmação automática pelo WhatsApp no número
+        autorizado, com seu primeiro nome, número do pedido e tipo de projeto. A
+        descrição fica no painel privado. O atendimento é restrito ao assunto
+        informado. Evite incluir informações sigilosas.
       </p>
       <p>
-        Quando o teste automático estiver disponível, o envio de uma única
-        mensagem ao seu próprio celular depende de consentimento. Registramos
-        nome opcional, telefone, origem, demonstração, data, hora, versão do
-        aviso e resultado técnico. O pedido fica no painel privado e, se os
-        avisos estiverem ativos, Rosano recebe uma notificação. Não enviamos
-        publicidade.
+        No teste de WhatsApp, o envio de uma única mensagem ao seu próprio
+        celular depende de consentimento. Registramos nome opcional, telefone,
+        origem, demonstração, data, hora, versão do aviso e resultado técnico. O
+        pedido fica no painel privado e, se os avisos estiverem ativos, Rosano
+        recebe uma notificação. Não enviamos publicidade.
       </p>
       <h2>Compartilhamento e conservação</h2>
       <p>

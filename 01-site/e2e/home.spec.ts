@@ -22,7 +22,7 @@ test("Simular e desfazer sem contato, FAQ e orçamento", async ({
   await expect(page.locator("details").first().locator("p")).toBeVisible();
   await page.goto(baseURL + "?demo=campo#orcamento");
   const form = page.locator("#orcamento form");
-  await expect(form.locator("select")).toHaveValue("campo");
+  await expect(form.locator('input[value="campo"]')).toBeChecked();
   await form.getByText("Continuar").click();
   await form.locator("textarea").fill("Quero registrar as visitas de teste.");
   await form.getByText("Voltar").click();
@@ -44,6 +44,60 @@ test("Simular e desfazer sem contato, FAQ e orçamento", async ({
   const link = page.getByText("Continuar no WhatsApp");
   await expect(link).toHaveAttribute("href", /^https:\/\/wa.me\/5591989340275/);
   expect(await link.getAttribute("href")).not.toContain(number);
+});
+test("atalhos de vistoria, edição e confirmação no número informado", async ({
+  page,
+  baseURL,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  let sent = 0;
+  await page.route("**/api/teste-whatsapp", (route) =>
+    route.fulfill({ json: { ativo: true } }),
+  );
+  await page.route("**/api/orcamento", (route) => {
+    const body = route.request().postDataJSON();
+    expect(body).toMatchObject({
+      consentimento: true,
+      versao: "2",
+      categoria: "vistoria",
+      telefone: "(91) 90000-0000",
+    });
+    expect(body.necessidade).toContain("laudos em PDF");
+    sent++;
+    return route.fulfill({
+      json: {
+        ok: true,
+        mensagem:
+          "Enviamos uma confirmação automática para o WhatsApp informado.",
+      },
+    });
+  });
+  await page.goto(baseURL + "?demo=vistoria#orcamento");
+  await expect(page.getByText("Receba um teste no seu WhatsApp")).toBeVisible();
+  await expect(page.locator(".proof")).not.toContainText("3 avaliações");
+  await expect(page.locator(".partial-star")).toHaveCount(2);
+  const form = page.locator("#orcamento form");
+  await expect(form.locator('input[value="vistoria"]')).toBeChecked();
+  await form.getByText("Continuar").click();
+  await form.getByText("Laudos em PDF").click();
+  await form.getByText("Fotos e assinatura").click();
+  await expect(form.locator("textarea")).toHaveValue(/anexar fotos/);
+  await form.getByText("Fotos e assinatura").click();
+  await expect(form.locator("textarea")).not.toHaveValue(/anexar fotos/);
+  await form.getByText("Continuar").click();
+  await form.locator('[name="nome"]').fill("Exemplo Local");
+  await form.locator('[name="telefone"]').fill("91900000000");
+  await form.getByText("Pedir orçamento").click();
+  expect(sent).toBe(0);
+  await form.locator('[name="ok"]').check();
+  await form.getByText("Pedir orçamento").click();
+  await expect(page.locator("#orcamento .thanks")).toContainText(
+    "confirmação automática",
+  );
+  expect(sent).toBe(1);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
 });
 test("Rotas privadas, origem e conteúdo recusado", async ({
   page,

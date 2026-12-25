@@ -287,7 +287,8 @@ function LeadRow({
             <h3>Histórico</h3>
             {row.teste && (
               <p>
-                Teste · {attempt(row.teste, row.codigoTeste, row.duracaoTeste)}
+                {quote ? "Confirmação ao cliente" : "Teste"} ·{" "}
+                {attempt(row.teste, row.codigoTeste, row.duracaoTeste)}
               </p>
             )}
             <p>
@@ -341,7 +342,7 @@ function LeadRow({
               onClick={() =>
                 act(
                   "conciliar",
-                  "Você verificou o resultado no serviço? A conferência libera novos pedidos após o intervalo, sem reenviar este teste.",
+                  "Você verificou o resultado no serviço? A conferência libera novos pedidos após o intervalo, sem reenviar esta mensagem.",
                 )
               }
             >

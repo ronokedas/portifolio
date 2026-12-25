@@ -24,7 +24,14 @@ import {
   LayoutDashboard,
   type LucideIcon,
 } from "lucide-react";
-import { Nav, Chat, ZapIcon, Sample, ContactForm } from "@/components/actions";
+import {
+  Nav,
+  Chat,
+  ZapIcon,
+  HeroDemo,
+  FloatingContact,
+  ContactForm,
+} from "@/components/actions";
 import { base, url, git, address, maps } from "@/content/brand";
 import { products } from "@/content/products";
 import "./home.css";
@@ -142,6 +149,22 @@ const org = {
   areaServed: "Brasil",
   sameAs: [git, maps],
 };
+function GoogleStars() {
+  return (
+    <span className="google-stars" aria-hidden="true">
+      {[1, 2, 3, 4].map((n) => (
+        <Star key={n} />
+      ))}
+      <span className="partial-star">
+        <Star />
+        <span>
+          <Star />
+        </span>
+      </span>
+    </span>
+  );
+}
+
 export default function Portfolio() {
   return (
     <div className="portfolio" id="inicio">
@@ -181,9 +204,8 @@ export default function Portfolio() {
               <div className="direct">
                 <Code2 size={17} /> Fale direto com quem desenvolve.
               </div>
-              <ContactForm test />
             </div>
-            <Sample />
+            <HeroDemo />
           </div>
         </div>
         <div className="proof">
@@ -196,10 +218,11 @@ export default function Portfolio() {
               </div>
             </div>
             <a href={maps} target="_blank" rel="noreferrer">
-              <Star />
               <div>
-                <b>4,7 de 5</b>
-                <small>3 avaliações no Google · 25/12/26</small>
+                <b className="google-grade">
+                  4,7 de 5 <GoogleStars />
+                </b>
+                <small>Avaliações no Google</small>
               </div>
             </a>
             <a href={git} target="_blank" rel="noreferrer">
@@ -404,7 +427,8 @@ export default function Portfolio() {
               <strong>
                 4,7 <span>/ 5</span>
               </strong>
-              <p>3 avaliações no Google em 25/12/2026</p>
+              <GoogleStars />
+              <p>Nota no Google em 25/12/2026</p>
               <small>
                 <MapPin size={16} />
                 {address}
@@ -441,8 +465,8 @@ export default function Portfolio() {
               <div className="label">ORÇAMENTO SOB MEDIDA</div>
               <h2>Qual tarefa você quer simplificar?</h2>
               <p>
-                Conte o que está tomando tempo na sua empresa. Se preferir, fale
-                diretamente com o Rosano.
+                Escolha seu projeto e toque nas sugestões para montar o pedido.
+                Ao enviar, você recebe uma confirmação automática no WhatsApp.
               </p>
               <Chat origin="orcamento">
                 <ZapIcon /> Falar no WhatsApp
@@ -499,9 +523,7 @@ export default function Portfolio() {
           </div>
         </div>
       </footer>
-      <Chat kind="float">
-        <ZapIcon />
-      </Chat>
+      <FloatingContact />
     </div>
   );
 }

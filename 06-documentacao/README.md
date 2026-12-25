@@ -1,6 +1,6 @@
 # Operação do portfólio 4D Tech
 
-O site fica em [www.4dtech.com.br/portifolio](https://www.4dtech.com.br/portifolio). O WhatsApp comercial abre uma mensagem editável. Enviá-la é uma ação do visitante. O teste automático e os avisos da equipe ficam desligados até a validação do canal. Os orçamentos são registrados independentemente da mensageria.
+O site fica em [www.4dtech.com.br/portifolio](https://www.4dtech.com.br/portifolio). O WhatsApp comercial abre uma mensagem editável. Enviá-la é uma ação do visitante. Com a integração ativa, a primeira tela oferece teste de WhatsApp e simulação de cobrança. Orçamentos novos com autorização v2 solicitam uma confirmação ao visitante. A equipe recebe aviso separado, exceto se o próprio número comercial for o destino. Os orçamentos são registrados independentemente da mensageria.
 
 ## Decisões e limites
 
@@ -46,15 +46,16 @@ Para reproduzir o ambiente otimizado, copie `public` e `.next/static` para `.nex
 | `ADMIN_PASSWORD` | Senha exclusiva e aleatória com pelo menos 20 caracteres. Sem configuração segura o painel não abre. A troca invalida as sessões da aplicação. |
 | `TRUST_CADDY` | Usar 1 só quando o proxy substituir X-Real-IP. Confiar em cabeçalhos da CDN apenas nas faixas publicadas pela operadora. Revisar as faixas em cada mudança. |
 | `WHATSAPP_MODE` | `off` por padrão. O modo de piloto restringe o destinatário. O modo público depende de todas as confirmações. |
+| `WHATSAPP_OWNER_TEST` | Use 1 exclusivamente no processo privado de piloto, com autorização do titular. A aplicação pública mantém 0. |
 | `WHATSAPP_API_URL` | Endereço privado de um provedor autorizado, exclusivamente no servidor. Nunca usar uma variável pública ou reproduzir o endereço em relatórios. |
-| `WHATSAPP_POLICY_OK` e `WHATSAPP_PILOT_CONFIRMED` | Permanecer em zero até validar a modalidade de envio e a confirmação humana, respectivamente. O modo público também exige registro de piloto bem-sucedido no mesmo banco. |
+| `WHATSAPP_OPERATOR_APPROVED` e `WHATSAPP_PILOT_CONFIRMED` | Exigem autorização do responsável para usar o canal e confirmação humana de recebimento, respectivamente. O aceite do operador não representa certificação da plataforma. O modo público também exige registro de piloto bem-sucedido no mesmo banco. |
 
 O painel permite filtrar pedidos e origem, acompanhar o andamento, revisar falhas e exportar uma seleção. Guarde CSV em local protegido e descarte após o uso. Em produção, acesse somente pelo encaminhamento SSH local autorizado. Consulte a instrução privada no computador do responsável. Encerre a sessão e o túnel ao terminar.
 
 ## Mensagens, privacidade e auditoria
 
 1. Validar a modalidade permitida pelo canal, os modelos exigidos e a possibilidade de receber respostas. O consentimento no site não abre por si a janela de atendimento da plataforma. [Política do WhatsApp](https://business.whatsapp.com/policy).
-2. Somente com transporte compatível, conferir o contrato de resposta do adaptador e repetir os testes simulados. Em ambiente privado, configurar piloto, com a mesma base da aplicação, e usar `npx tsx src/server/piloto.ts --somente-rosano`. O piloto é unitário. Se o estado for incerto, conferir antes de qualquer nova tentativa. Não presumir entrega a partir de aceitação técnica.
+2. Conferir o contrato de resposta do adaptador e repetir os testes simulados. O piloto já foi recebido e confirmado no ambiente publicado. Não repeti-lo. Em instalação nova, se autorizado, definir modo `pilot` e a chave exclusiva do titular. Em ambiente privado, configurar piloto, com a mesma base da aplicação, e usar `npx tsx src/server/piloto.ts --somente-rosano`. O piloto é unitário. Se o estado for incerto, conferir antes de qualquer nova tentativa. Não presumir entrega a partir de aceitação técnica.
 3. Exigir confirmação de Rosano antes de liberar o formulário. Desativar com o modo `off` e recriar apenas o novo serviço. Para uma parada imediata, criar um arquivo vazio no caminho completo do banco seguido por `.stop`. A verificação ocorre antes de cada envio. Um envio já aceito pelo provedor não pode ser recolhido.
 4. A proteção do site não impede uso direto de serviços compartilhados. Restringir origem ou exigir autenticação no serviço de envio é uma melhoria separada, dependente de análise dos consumidores e autorização do proprietário.
 5. A rotina de saúde executa descarte de testes com 30 dias e orçamentos inativos com 90. Sessões expiram em uma hora. As preferências de bloqueio são mantidas sem o número em texto nessa tabela. Respeitar bloqueios e pedidos de exclusão também na restauração. O painel exibe contagens de interação, não uma previsão de vendas.
@@ -69,4 +70,12 @@ O painel permite filtrar pedidos e origem, acompanhar o andamento, revisar falha
 
 ## Atualizações de conteúdo
 
-O cadastro de marca e URLs fica em `src/content/brand.ts`. Os dados de produtos ficam em `src/content/products.ts`. Para inserir fotos verdadeiras da equipe, substituir o monograma na seção sobre em `src/app/page.tsx`, revisar textos alternativos e atualizar os materiais comerciais. Atualizar a nota, quantidade e data na página somente após conferir nome, endereço e telefone no Google Maps. Não reproduzir avaliações sem autorização dos autores. Sem preço fechado, nome da esposa, fotos pessoais ou páginas sociais não fornecidas.
+O cadastro de marca e URLs fica em `src/content/brand.ts`. Os dados de produtos ficam em `src/content/products.ts`. Para inserir fotos verdadeiras da equipe, substituir o monograma na seção sobre em `src/app/page.tsx`, revisar textos alternativos e atualizar os materiais comerciais. Atualizar a nota, a fração da última estrela e a data na página somente após conferir nome, endereço e telefone no Google Maps. Não reproduzir avaliações sem autorização dos autores. Sem preço fechado, nome da esposa, fotos pessoais ou páginas sociais não fornecidas.
+
+## Confirmação do orçamento
+
+O visitante escolhe entre dez tipos de projeto, usa sugestões editáveis e confirma que o número é dele. O consentimento v2 autoriza a confirmação e o atendimento sobre o orçamento. Pedidos anteriores ficam preservados sem envio retroativo. O campo de descrição livre fica no painel. As mensagens de confirmação usam apenas o primeiro nome validado, o número do pedido, a categoria e links predefinidos.
+
+Teste e orçamento compartilham uma espera de 90 segundos e limites de duas mensagens por destino em 24 horas e cinco por IP em uma hora. O teto total é de 30 saídas por hora incluindo avisos internos. Há no máximo um aviso por finalidade e telefone a cada 30 minutos. Se a entrega ficar incerta, confira antes de qualquer outra tentativa. O pedido salvo continua disponível mesmo com o envio limitado ou recusado.
+
+O adaptador atual usa cliente web não oficial. A conta está sujeita a restrições e a plataforma pode interromper o funcionamento. O envio confirmado pela API não comprova leitura. Para operação duradoura, avaliar a plataforma oficial e seus modelos de mensagem. O aceite do titular se refere à integração atual.
