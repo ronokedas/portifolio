@@ -1,3 +1,4 @@
+import { projectQuestion, projectTopics, replyDraft } from "../content/brief";
 import { existsSync } from "node:fs";
 import {
   database,
@@ -55,18 +56,33 @@ export function outgoing(
     if (lead.finalidade === "teste")
       return [lead.telefone, testMessage(lead.demo, lead.nome)];
     const demo = Object.hasOwn(demos, lead.categoria) ? lead.categoria : "";
+    const topics = projectTopics(lead.categoria, lead.necessidade);
+    const reply =
+      "https://wa.me/" +
+      business +
+      "?text=" +
+      encodeURIComponent(replyDraft(lead.categoria, id));
     return [
       lead.telefone,
       [
         "4D Tech - Sistemas",
         greeting(lead.nome) + " Recebemos seu pedido de orçamento #" + id + ".",
-        "Projeto · " + label(categorias, lead.categoria),
-        "Assim que você enviou o formulário, nosso sistema registrou o pedido e gerou esta confirmação automática.",
-        "Rosano vai analisar sua solicitação. Para falar com ele agora, use o WhatsApp comercial https://wa.me/" +
-          business,
-        ...(demo
-          ? ["Experimente o sistema de exemplo " + home + "/demos/" + demo]
-          : []),
+        "*Projeto:* " +
+          label(categorias, lead.categoria) +
+          (topics.length ? " · " + topics.join(", ") : ""),
+        "",
+        "Vamos entrar em contato para entender sua rotina, criar uma versão sob medida e apresentar o sistema à sua equipe.",
+        "",
+        "*Quer adiantar a conversa?*",
+        "1. Qual é o ramo da sua empresa?",
+        "2. Como vocês fazem essa tarefa hoje e onde perdem mais tempo?",
+        "3. " + projectQuestion(lead.categoria),
+        "",
+        "Toque no link e envie suas respostas diretamente ao Rosano. Não envie senhas ou dados de clientes.",
+        reply,
+        "",
+        "*60 dias grátis*, a partir da liberação do seu sistema. Sem compromisso e sem cobrança automática. Você só paga se decidir contratar.",
+        ...(demo ? ["Veja um exemplo " + home + "/demos/" + demo] : []),
         "Portfólio " + home,
         "Se não foi você, bloqueie novos contatos em " + home + "/privacidade",
       ].join("\n"),

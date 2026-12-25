@@ -200,7 +200,7 @@
 }
 .herobuttons {
   gap: 13px;
-  margin: 34px 0 18px;
+  margin: 25px 0 18px;
   flex-wrap: wrap;
 }
 .portfolio .btn {
@@ -237,6 +237,37 @@
 .green:hover {
   background: #6cf1af;
 }
+.trial {
+  display: grid;
+  gap: 3px;
+  margin-top: 23px;
+  border-left: 3px solid #42e8a5;
+  padding-left: 15px;
+  color: #dce9ff;
+  font-size: 14px;
+}
+.trial strong {
+  font: 700 clamp(21px, 1.8vw, 26px)/1.2 var(--display);
+  color: #60efb0;
+  letter-spacing: -0.035em;
+}
+.budget-trial {
+  border-left: 3px solid var(--wa);
+  padding-left: 16px;
+}
+.budget-trial strong {
+  color: #89ffcd;
+}
+.next-step {
+  background: #edf5ff;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 15px 0 20px;
+  font-size: 15px;
+}
+.form.thanks .next-step p {
+  margin: 6px 0 0;
+}
 .direct {
   color: #adbed8;
   font-size: 13px;
@@ -249,7 +280,7 @@
   isolation: isolate;
   position: relative;
   justify-self: center;
-  width: min(100%, 443px);
+  width: min(100%, 470px);
   padding: 0 12px 4px;
 }
 .try {
@@ -265,7 +296,7 @@
   border-radius: 21px;
   box-shadow: 0 28px 74px #02092350;
   color: #16243f;
-  margin-right: 36px;
+  margin-right: 12px;
   position: relative;
 }
 .rc-title {
@@ -327,6 +358,90 @@
   font-size: 13px;
   margin: 3px 0 19px;
 }
+.scene .rc-title {
+  padding: 11px 19px;
+  gap: 9px;
+}
+.scene .rc-main {
+  padding: 13px 19px 18px;
+}
+.scene .rc-detail {
+  margin: 3px 0 10px;
+}
+.scene progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 7px;
+  border: 0;
+  background: #e4ebf5;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+.scene progress::-webkit-progress-bar {
+  background: #e4ebf5;
+}
+.scene progress::-webkit-progress-value {
+  background: #16b780;
+  transition: width 0.24s;
+}
+.scene progress::-moz-progress-bar {
+  background: #16b780;
+}
+.scene .reset-bill,
+.advance {
+  background: transparent;
+  font-size: 13px;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #2754c6;
+  margin-left: auto;
+  min-height: 35px;
+}
+.bill-pick,
+.bill-actions {
+  display: flex;
+  gap: 7px;
+}
+.bill-pick {
+  padding: 4px;
+  border-radius: 11px;
+  background: #eaf0fa;
+  margin-bottom: 12px;
+}
+.bill-pick button,
+.part-pay {
+  font-size: 13px;
+  font-weight: 750;
+  flex: 1;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 4px;
+  background: transparent;
+  color: #485c7c;
+}
+.bill-pick [aria-pressed="true"] {
+  background: white;
+  color: #1548c9;
+  box-shadow: 0 2px 5px #11215017;
+}
+.part-pay {
+  background: #e6efff;
+  color: #1242b3;
+  flex: 1 0 35%;
+}
+.part-pay:hover,
+.bill-pick button:hover {
+  background: #d6e7ff;
+}
+.scene .bill-actions .btn {
+  padding: 6px 9px;
+  gap: 6px;
+  font-size: 14px;
+}
 .scene .btn {
   width: 100%;
   min-height: 46px;
@@ -335,7 +450,7 @@
 }
 .bridge {
   width: 1px;
-  height: 26px;
+  height: 20px;
   border-left: 2px dashed #76d2fe;
   position: relative;
   margin-left: 22%;
@@ -367,14 +482,89 @@
 }
 .alertbox {
   gap: 13px;
-  width: 94%;
-  margin-left: 9%;
-  padding: 16px 19px;
+  width: 96%;
+  margin-left: 5%;
+  padding: 13px 17px 10px;
   background: linear-gradient(115deg, #142e52fc, #0c2044f5);
   border: 1px solid #8ebfff66;
   box-shadow: 0 15px 55px #02092350;
   border-radius: 17px;
   transition: background 0.25s;
+}
+.bill-feed {
+  width: 100%;
+}
+.bill-status,
+.bubble small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.bill-status svg {
+  color: #70daff;
+}
+.bubble {
+  background: #dcfce7;
+  color: #113529;
+  padding: 9px 13px;
+  margin: 9px 0 2px;
+  border-radius: 13px 13px 2px 13px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.bill-feed .bubble small {
+  color: #166043;
+  display: flex;
+  margin-bottom: 3px;
+}
+.bubble svg {
+  width: 15px;
+  height: 15px;
+}
+.advance {
+  color: #8be9ff;
+  margin: 2px 0 0 auto;
+}
+.advance:hover {
+  text-decoration: underline;
+}
+.bill-feed .receipt-note {
+  padding: 7px 0 3px;
+}
+.scene .tip {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.scene .tip .effects {
+  margin-top: 6px;
+}
+@media (max-width: 420px), (min-width: 731px) and (max-width: 900px) {
+  .scene .rc-main,
+  .scene .rc-title {
+    padding: 11px 12px;
+  }
+  .scene .rc-title {
+    font-size: 14px;
+  }
+  .scene .bill-pick {
+    gap: 2px;
+  }
+  .scene .bill-pick button,
+  .scene .part-pay {
+    font-size: 12px;
+  }
+  .scene .bill-actions .btn {
+    font-size: 13px;
+  }
+  .scene .rc-sub {
+    font-size: 13px;
+  }
+  .scene .rc-detail {
+    font-size: 12px;
+  }
+  .scene .reset-bill {
+    padding: 3px;
+  }
 }
 .alertbox small {
   font-size: 11px;
@@ -956,7 +1146,7 @@
   }
 }
 .hero-demo .scene {
-  margin: 24px auto 0;
+  margin: 0 auto;
 }
 .demo-switch {
   display: grid;

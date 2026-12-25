@@ -43,9 +43,12 @@ export default function Page() {
         telefone, categoria, descrição, origem, data e hora. A base é a
         realização de procedimentos preliminares à contratação a seu pedido. O
         retorno inclui uma confirmação automática pelo WhatsApp no número
-        autorizado, com seu primeiro nome, número do pedido e tipo de projeto. A
-        descrição fica no painel privado. O atendimento é restrito ao assunto
-        informado. Evite incluir informações sigilosas.
+        autorizado, com primeiro nome, número do pedido, tipo de projeto e temas
+        das sugestões selecionadas. A descrição livre fica no painel privado. As
+        perguntas ajudam a entender o negócio. Para responder diretamente ao
+        Rosano, abra o link comercial e revise o texto antes de enviar. O
+        atendimento é restrito ao assunto informado. Evite incluir informações
+        sigilosas.
       </p>
       <p>
         No teste de WhatsApp, o envio de uma única mensagem ao seu próprio

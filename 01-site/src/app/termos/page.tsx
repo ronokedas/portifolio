@@ -29,6 +29,18 @@ export default function Page() {
         específica para seu próprio número. É proibido cadastrar terceiros sem
         permissão ou tentar realizar disparos.
       </p>
+      <h2>60 dias grátis para testar seu sistema</h2>
+      <p>
+        A conversa inicial, o orçamento e a apresentação são sem compromisso.
+        Combinamos a primeira versão com você. A partir da liberação do acesso
+        ao sistema personalizado, sua empresa pode usá-lo por 60 dias sem pagar
+        nada. O tempo de desenvolvimento não consome dias de teste.
+      </p>
+      <p>
+        Não existe renovação automática. Se você não contratar, o teste termina
+        sem cobrança. Para continuar, você precisa aceitar a proposta com os
+        valores e as condições de uso.
+      </p>
       <h2>Como funciona a contratação</h2>
       <p>
         As demonstrações ilustram possibilidades. As funções, os prazos,

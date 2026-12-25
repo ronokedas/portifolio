@@ -16,6 +16,7 @@ import {
 import { parseLead, phone, type Purpose } from "../src/server/validation";
 import {
   authorizedMode,
+  outgoing,
   deliver,
   whatsapp,
   runPilot,
@@ -310,12 +311,34 @@ const budget = () =>
     },
     "orcamento",
   );
+test("orçamento identifica temas, pede contexto e leva a resposta ao comercial sem expor o texto livre", () => {
+  const data = budget();
+  data.necessidade =
+    "Quero gerar laudos em PDF automaticamente. Preciso anexar fotos e coletar a assinatura do cliente. Informação privada https://example.test";
+  const [number, message] = outgoing(data, "teste", 42);
+  assert.equal(number, data.telefone);
+  assert.match(message, /Fotos e assinatura, Laudos em PDF/);
+  assert.match(message, /ramo da sua empresa/);
+  assert.match(message, /60 dias grátis/);
+  assert.match(message, /Sem compromisso e sem cobrança automática/);
+  assert.doesNotMatch(message, /privada|example\.test/);
+  const link = new URL(
+    message.split("\n").find((line) => line.startsWith("https://wa.me/"))!,
+  );
+  assert.equal(link.pathname, "/5591989340275");
+  assert.match(link.searchParams.get("text")!, /#42[\s\S]+vistoria/);
+  assert.doesNotMatch(decodeURIComponent(link.href), /José|Silva|privada/);
+  const [, other] = outgoing({ ...data, categoria: "cobranca" }, "teste", 43);
+  assert.match(other, /Quantas cobranças/);
+  assert.doesNotMatch(other, /laudo/i);
+});
 test("orçamento envia confirmação ao número preenchido e aviso privado uma só vez", async () => {
   const store = memory(),
     { gateway, calls } = mock(),
     data = budget();
   const first = await submit(store, data, "ip", gateway, start);
   assert.match(first.mensagem, /Enviamos uma confirmação automática/);
+  assert.equal(first.pedido, 1);
   assert.deepEqual(
     await submit(store, data, "ip", gateway, start + 1000),
     first,

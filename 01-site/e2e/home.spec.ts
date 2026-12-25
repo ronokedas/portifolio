@@ -41,9 +41,55 @@ test("Simular e desfazer sem contato, FAQ e orçamento", async ({
   await expect(
     page.getByText("Pedido registrado", { exact: true }),
   ).toBeVisible();
-  const link = page.getByText("Continuar no WhatsApp");
+  const link = page.getByText("Responder ao Rosano");
   await expect(link).toHaveAttribute("href", /^https:\/\/wa.me\/5591989340275/);
-  expect(await link.getAttribute("href")).not.toContain(number);
+  const draft = decodeURIComponent((await link.getAttribute("href"))!);
+  expect(draft).not.toContain(number);
+  expect(draft).toMatch(/pedido #\d+/);
+  expect(draft).toContain("distribuem as visitas");
+});
+test("cobrança parcial, lembrete e recibo em três exemplos sem envio real", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 900 });
+  const sends: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.method() === "POST" &&
+      /\/(teste-whatsapp|orcamento)$/.test(request.url())
+    )
+      sends.push(request.url());
+  });
+  await expect(page.locator(".trial")).toContainText("60 dias");
+  const scene = page.locator(".scene");
+  const action = (name: string) =>
+    scene.getByRole("button", { name, exact: true }).click();
+  await action("Receber 50%");
+  await expect(scene.locator(".balance")).toHaveText("R$ 240,00");
+  await expect(scene.locator(".bubble")).toContainText("saldo de R$ 240,00");
+  await action("Avançar para as 15h");
+  await expect(scene).toContainText("Lembrete simulado");
+  await action("Quitar saldo");
+  await expect(scene).toContainText("As duas baixas");
+  await expect(scene.locator(".bubble")).toContainText("quitada");
+  await action("Desfazer pagamento");
+  await expect(scene.locator(".balance")).toHaveText("R$ 240,00");
+  await action("Em atraso");
+  await expect(scene.locator(".bubble")).toContainText("venceu há 3 dias");
+  await action("Avançar para as 15h");
+  await action("Receber 50%");
+  await expect(scene.locator(".balance")).toHaveText("R$ 625,00");
+  await expect(scene.locator(".bubble")).toContainText("1.250,00");
+  await action("Parcelada");
+  await expect(scene).toContainText("Parcela 2 de 4");
+  await action("Registrar pagamento");
+  await expect(scene).toContainText("Lembrete cancelado");
+  await action("Reiniciar");
+  await expect(scene.locator(".balance")).toHaveText("R$ 320,00");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+  expect(sends).toEqual([]);
 });
 test("atalhos de vistoria, edição e confirmação no número informado", async ({
   page,

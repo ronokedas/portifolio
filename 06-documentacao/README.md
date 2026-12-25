@@ -74,8 +74,16 @@ O cadastro de marca e URLs fica em `src/content/brand.ts`. Os dados de produtos 
 
 ## Confirmação do orçamento
 
-O visitante escolhe entre dez tipos de projeto, usa sugestões editáveis e confirma que o número é dele. O consentimento v2 autoriza a confirmação e o atendimento sobre o orçamento. Pedidos anteriores ficam preservados sem envio retroativo. O campo de descrição livre fica no painel. As mensagens de confirmação usam apenas o primeiro nome validado, o número do pedido, a categoria e links predefinidos.
+O visitante escolhe entre dez tipos de projeto, usa sugestões editáveis e confirma que o número é dele. O consentimento v2 autoriza a confirmação e o atendimento sobre o orçamento. Pedidos anteriores ficam preservados sem envio retroativo. O campo de descrição livre fica no painel. A confirmação usa o primeiro nome validado, o número do pedido, a categoria e os rótulos de sugestões que ainda correspondem a frases do catálogo. Nunca envia o texto livre do orçamento. O visitante recebe três perguntas sobre a empresa e o processo. O link comercial abre um rascunho com a referência do pedido para que o cliente revise e envie diretamente ao Rosano. A integração não encaminha automaticamente as respostas ao número emissor.
 
 Teste e orçamento compartilham uma espera de 90 segundos e limites de duas mensagens por destino em 24 horas e cinco por IP em uma hora. O teto total é de 30 saídas por hora incluindo avisos internos. Há no máximo um aviso por finalidade e telefone a cada 30 minutos. Se a entrega ficar incerta, confira antes de qualquer outra tentativa. O pedido salvo continua disponível mesmo com o envio limitado ou recusado.
 
 O adaptador atual usa cliente web não oficial. A conta está sujeita a restrições e a plataforma pode interromper o funcionamento. O envio confirmado pela API não comprova leitura. Para operação duradoura, avaliar a plataforma oficial e seus modelos de mensagem. O aceite do titular se refere à integração atual.
+
+## Oferta e demonstração de cobrança
+
+O teste de 60 dias começa na liberação do acesso à versão personalizada. Não há cobrança no período nem renovação automática. Explique a proposta e combine a primeira versão com o interessado. Registre a data de liberação com o cliente. O site apresenta a oferta e recebe pedidos. Não administra contratos ou períodos de uso dos sistemas entregues.
+
+Os textos de apresentação e perguntas frequentes estão em `src/app/page.tsx`. Confira também os termos, a privacidade e os metadados ao mudar a oferta. As opções e perguntas por categoria ficam em `src/content/brief.ts`, compartilhadas pelo formulário e pelo servidor. O teste de mensagem da primeira tela continua separado do orçamento e não autoriza atendimento comercial.
+
+Em **Simular cobrança**, escolha uma fatura em aberto, vencida ou parcelada. O pagamento parcial reduz o saldo. Avançar o horário simula o lembrete sobre o valor pendente naquele momento. A quitação antes do horário cancela o lembrete. Depois do horário, a baixa encerra a cobrança sem apagar o aviso anterior. Reiniciar ou trocar de exemplo restaura os dados fictícios. Nenhum envio de WhatsApp parte do simulador.

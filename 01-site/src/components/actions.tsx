@@ -17,16 +17,16 @@ import {
   BellRing,
   BellOff,
   ReceiptText,
-  MousePointerClick,
   ArrowLeft,
   LoaderCircle,
 } from "lucide-react";
 import { base, whatsapp, track } from "@/content/brand";
+import { suggestions, replyDraft, projectQuestion } from "@/content/brief";
 import { products } from "@/content/products";
 import {
   sampleInvoice,
   registerPayment,
-  undoPayment,
+  openPayment,
 } from "@/demos/cobranca/payment";
 
 export function ZapIcon() {
@@ -143,84 +143,232 @@ export function Nav() {
     </header>
   );
 }
+const examples = [
+  {
+    id: 1048,
+    tab: "Vence hoje",
+    name: "Ana",
+    item: "Mensalidade",
+    due: "vence hoje",
+    amount: sampleInvoice.amount,
+  },
+  {
+    id: 1049,
+    tab: "Em atraso",
+    name: "Lucas",
+    item: "Manutenção",
+    due: "venceu há 3 dias",
+    amount: 125000,
+  },
+  {
+    id: 1050,
+    tab: "Parcelada",
+    name: "Lívia",
+    item: "Parcela 2 de 4",
+    due: "vence amanhã",
+    amount: 32000,
+  },
+];
+const brl = (cents: number) =>
+  "R$ " +
+  (cents / 100).toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
 export function Sample() {
-  const [invoice, setInvoice] = useState(sampleInvoice),
-    paid = invoice.paid;
+  const [index, pick] = useState(0);
+  return <BillingExample key={index} index={index} pick={pick} />;
+}
+
+function BillingExample({
+  index,
+  pick,
+}: {
+  index: number;
+  pick: (i: number) => void;
+}) {
+  const example = examples[index];
+  const [history, save] = useState(() => [openPayment(example.amount)]);
+  const invoice = history[history.length - 1];
+  const { amount, balance, paid, sent } = invoice;
+  const received = amount - balance;
+  const partial = received > 0 && !paid;
+  const sentAt = history.find((row) => row.sent);
+  const wasPartial = history.at(-2)?.balance === amount / 2;
+  const lastAmount = history.at(-2)?.balance ?? amount;
+  function change(next: typeof invoice) {
+    save([...history, next]);
+    track("tarefa", "inicio", "cobranca");
+  }
+  function undo() {
+    save(history.slice(0, -1));
+  }
+  const shownBalance = sentAt?.balance ?? balance;
+  const preview = paid
+    ? "Pagamento confirmado, " +
+      example.name +
+      "! Recebemos " +
+      brl(lastAmount) +
+      ". A fatura #" +
+      example.id +
+      " está quitada."
+    : "Olá, " +
+      example.name +
+      "! " +
+      (shownBalance < amount
+        ? "Recebemos " + brl(amount - shownBalance) + ". O saldo de "
+        : "Sua fatura de ") +
+      brl(shownBalance) +
+      " " +
+      example.due +
+      ". Posso ajudar com o pagamento?";
   return (
     <div className={"scene " + (paid ? "settled" : "")}>
-      <div className="try">
-        <MousePointerClick size={16} /> Demonstração interativa
-      </div>
       <div className="receipt">
         <div className="rc-title">
           <span className="app-icon">
-            <ReceiptText size={20} />
+            <ReceiptText size={19} />
           </span>
           <strong>Contas a receber</strong>
-          <span className="dots" aria-hidden="true">
-            •••
-          </span>
+          <button
+            className="reset-bill"
+            onClick={() => save([openPayment(amount)])}
+          >
+            <Undo2 size={14} /> Reiniciar
+          </button>
         </div>
         <div className="rc-main">
+          <div
+            className="bill-pick"
+            role="group"
+            aria-label="Escolha a fatura para simular"
+          >
+            {examples.map((entry, i) => (
+              <button
+                key={entry.id}
+                aria-pressed={i === index}
+                onClick={() => pick(i)}
+              >
+                {entry.tab}
+              </button>
+            ))}
+          </div>
           <div className="rc-sub">
-            Fatura #1048{" "}
-            <span className="tag">{paid ? "Paga" : "Em aberto"}</span>
+            <span>
+              {example.name} · {example.item}
+            </span>
+            <span className="tag">
+              {paid
+                ? "Paga"
+                : partial
+                  ? "Parcial"
+                  : index === 1
+                    ? "Vencida"
+                    : "Em aberto"}
+            </span>
           </div>
           <div className="balance" aria-live="polite">
-            {paid ? "R$ 0,00" : "R$ 480,00"}
+            {brl(balance)}
           </div>
           <div className="rc-detail">
-            {paid
-              ? "Pagamento de R$ 480,00 registrado"
-              : "Saldo em aberto · Vence hoje"}
+            Saldo da fatura #{example.id} · {brl(received)} recebidos
           </div>
-          <button
-            className="btn blue"
-            onClick={() => {
-              if (!paid) track("tarefa", "inicio", "cobranca");
-              setInvoice(paid ? undoPayment : registerPayment);
-            }}
-          >
-            {paid ? <Undo2 size={17} /> : <Check size={19} />}{" "}
-            {paid ? "Desfazer pagamento" : "Registrar pagamento"}
-          </button>
+          <progress
+            max={amount}
+            value={received}
+            aria-label="Valor recebido"
+            aria-valuetext={brl(received) + " de " + brl(amount)}
+          />
+          <div className="bill-actions">
+            <button
+              className="btn blue"
+              onClick={() => (paid ? undo() : change(registerPayment(invoice)))}
+            >
+              {paid ? <Undo2 size={16} /> : <Check size={17} />}
+              {paid
+                ? "Desfazer pagamento"
+                : partial
+                  ? "Quitar saldo"
+                  : "Registrar pagamento"}
+            </button>
+            {!paid && (
+              <button
+                className="part-pay"
+                onClick={() =>
+                  partial ? undo() : change({ ...invoice, balance: amount / 2 })
+                }
+              >
+                {partial
+                  ? sent && !history.at(-2)?.sent
+                    ? "Voltar às 14h"
+                    : "Desfazer parcial"
+                  : "Receber 50%"}
+              </button>
+            )}
+          </div>
         </div>
       </div>
       <div aria-hidden="true" className="bridge">
         <i />
       </div>
       <div className="alertbox" role="status">
-        <span className="bell">
-          {paid ? <BellOff size={23} /> : <BellRing size={23} />}
-        </span>
-        <div>
-          <small>WhatsApp · Simulação</small>
-          <strong>
-            {paid ? "Lembrete cancelado" : "Lembrete agendado para as 15h"}
-          </strong>
-          <span>
-            {paid
-              ? "A fatura foi paga. Nada será enviado."
-              : "O cliente será avisado se a conta ficar em aberto."}
-          </span>
+        <div className="bill-feed">
+          <div className="bill-status">
+            {paid ? <BellOff size={17} /> : <BellRing size={17} />}
+            <strong>
+              {paid
+                ? sent
+                  ? "Cobrança encerrada"
+                  : "Lembrete cancelado"
+                : sent
+                  ? "Lembrete simulado às 15h"
+                  : partial
+                    ? "Lembrete atualizado"
+                    : "Lembrete agendado para as 15h"}
+            </strong>
+          </div>
+          <div className="bubble">
+            <small>
+              <ZapIcon /> {paid ? "Recibo" : "WhatsApp"} · Simulação
+            </small>
+            {preview}
+          </div>
+          {!paid && !sent && (
+            <button
+              className="advance"
+              onClick={() => change({ ...invoice, sent: true, reminders: [] })}
+            >
+              <ArrowRight size={16} /> Avançar para as 15h
+            </button>
+          )}
+          {!paid && sent && (
+            <span className="receipt-note">
+              {partial && shownBalance !== balance
+                ? "A baixa parcial foi registrada depois do lembrete."
+                : "O cliente recebeu o aviso simulado. Registre o pagamento."}
+            </span>
+          )}
+          {paid && (
+            <span className="receipt-note">
+              {wasPartial
+                ? "As duas baixas completaram o valor da fatura. "
+                : ""}
+              Nenhuma cobrança pendente.
+            </span>
+          )}
         </div>
       </div>
       <div className="tip">
-        {paid ? (
-          <Chat
-            kind="effects"
-            subject="Quero automatizar as cobranças da minha empresa."
-          >
-            Quero automatizar minhas cobranças <ArrowUpRight size={16} />
-          </Chat>
-        ) : (
-          "Teste com dados fictícios. Nenhuma mensagem será enviada."
-        )}
+        Dados fictícios. Nenhuma mensagem real será enviada.
+        <a href={base + "/demos/cobranca"} className="effects">
+          Abrir o sistema completo <ArrowUpRight size={16} />
+        </a>
       </div>
     </div>
   );
 }
-type Result = { ok: boolean; mensagem: string };
+type Result = { ok: boolean; mensagem: string; pedido?: number };
 async function send(
   route: string,
   body: Record<string, unknown>,
@@ -234,7 +382,11 @@ async function send(
     });
     const data = await r.json();
     if (typeof data.mensagem === "string")
-      return { ok: r.ok && data.ok, mensagem: data.mensagem };
+      return {
+        ok: r.ok && data.ok,
+        mensagem: data.mensagem,
+        pedido: data.pedido,
+      };
   } catch {}
   return {
     ok: false,
@@ -267,92 +419,6 @@ const options = [
   { slug: "web", name: "Sistema web" },
   { slug: "outro", name: "Outro projeto" },
 ];
-const suggestions: Record<string, [string, string][]> = {
-  gestao: [
-    ["Estoque", "Quero controlar as entradas e saídas do estoque."],
-    ["Vendas", "Preciso registrar as vendas e emitir pedidos."],
-    ["Financeiro", "Quero acompanhar as contas a pagar e a receber."],
-  ],
-  vistoria: [
-    [
-      "Checklist digital",
-      "Quero preencher checklists de vistoria pelo celular.",
-    ],
-    [
-      "Fotos e assinatura",
-      "Preciso anexar fotos e coletar a assinatura do cliente.",
-    ],
-    ["Laudos em PDF", "Quero gerar laudos em PDF automaticamente."],
-    ["Certificado com QR Code", "Preciso validar certificados por QR Code."],
-  ],
-  cobranca: [
-    ["Lembretes", "Quero automatizar lembretes de vencimento pelo WhatsApp."],
-    [
-      "Baixa automática",
-      "Preciso cancelar a cobrança assim que o cliente pagar.",
-    ],
-    [
-      "Atendimento",
-      "Quero organizar as conversas e o histórico de cada cliente.",
-    ],
-  ],
-  campo: [
-    ["Agenda", "Quero distribuir visitas entre os técnicos da equipe."],
-    [
-      "Ordem de serviço",
-      "Preciso abrir e concluir ordens de serviço pelo celular.",
-    ],
-    ["Comprovante", "Quero enviar o comprovante da visita ao cliente."],
-  ],
-  loja: [
-    ["Catálogo", "Quero mostrar meus produtos e receber pedidos online."],
-    ["Pix", "Preciso confirmar pagamentos por Pix."],
-    ["Entregas", "Quero acompanhar os pedidos até a entrega."],
-  ],
-  automacao: [
-    ["WhatsApp", "Quero enviar confirmações e avisos pelo WhatsApp."],
-    [
-      "Planilhas",
-      "Preciso atualizar as planilhas sem digitar os dados duas vezes.",
-    ],
-    ["Integração", "Quero conectar os sistemas que já utilizo."],
-  ],
-  ia: [
-    ["Atendimento", "Quero responder dúvidas com base no meu catálogo."],
-    ["Documentos", "Preciso extrair informações de documentos."],
-    ["Triagem", "Quero classificar as solicitações da equipe."],
-  ],
-  app: [
-    [
-      "Área do cliente",
-      "Quero que meus clientes acompanhem solicitações pelo aplicativo.",
-    ],
-    [
-      "Uso interno",
-      "Preciso de um aplicativo para minha equipe registrar tarefas.",
-    ],
-    [
-      "Modo offline",
-      "Quero trabalhar mesmo sem internet e sincronizar depois.",
-    ],
-  ],
-  web: [
-    ["Portal", "Quero criar um portal com login para meus clientes."],
-    ["Painel", "Quero acompanhar os indicadores da empresa em tempo real."],
-    ["Agendamento", "Preciso receber agendamentos online."],
-  ],
-  outro: [
-    ["Organizar processos", "Preciso organizar as tarefas da minha equipe."],
-    [
-      "Substituir planilhas",
-      "Quero substituir minhas planilhas por um sistema.",
-    ],
-    [
-      "Avaliar uma ideia",
-      "Quero conversar sobre a viabilidade de um novo projeto.",
-    ],
-  ],
-};
 function listenSelection(update: () => void) {
   window.addEventListener("popstate", update);
   return () => window.removeEventListener("popstate", update);
@@ -488,17 +554,24 @@ export function ContactForm({ test = false }: { test?: boolean }) {
         <Check size={28} />
         <h3>{test ? "Teste solicitado" : "Pedido registrado"}</h3>
         <p>{response.mensagem}</p>
+        {!test && (
+          <div className="next-step">
+            <strong>Quer adiantar a conversa com Rosano?</strong>
+            <p>
+              Conte o ramo da sua empresa e como sua equipe trabalha hoje.{" "}
+              {projectQuestion(current)}
+            </p>
+          </div>
+        )}
         <Chat
           subject={
             test
               ? "Quero tirar uma dúvida sobre a demonstração."
-              : "Pedi um orçamento pelo site sobre " +
-                subject +
-                ". Podemos conversar?"
+              : replyDraft(current, response.pedido)
           }
           origin={test ? "teste" : "orcamento"}
         >
-          <ZapIcon /> Continuar no WhatsApp
+          <ZapIcon /> {test ? "Continuar no WhatsApp" : "Responder ao Rosano"}
         </Chat>
         {test ? (
           <p>
@@ -507,7 +580,8 @@ export function ContactForm({ test = false }: { test?: boolean }) {
           </p>
         ) : (
           <small>
-            Use o botão se quiser acrescentar alguma informação ao pedido.
+            Revise o texto antes de enviar. Não inclua senhas ou dados de
+            clientes.
           </small>
         )}
       </div>
@@ -639,7 +713,7 @@ export function ContactForm({ test = false }: { test?: boolean }) {
             <span>
               {test
                 ? "Autorizo a 4D Tech a enviar uma única mensagem de teste para este número, que é meu."
-                : "Este número é meu. Autorizo a confirmação automática no WhatsApp e o contato da 4D Tech sobre este orçamento."}
+                : "Este número é meu. Autorizo a 4D Tech a enviar uma confirmação com perguntas pelo WhatsApp e a falar comigo sobre este orçamento."}
             </span>
           </label>
           <small>

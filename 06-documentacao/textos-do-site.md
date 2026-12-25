@@ -20,11 +20,15 @@ Seu negócio.
 
 Seu sistema.
 
-Criamos sistemas web, aplicativos e automações de WhatsApp que acompanham o jeito que sua empresa trabalha.
+Conte o que dá trabalho na sua empresa. Criamos um sistema sob medida e mostramos como ele funciona na sua rotina.
+
+Teste grátis por 60 dias
+
+Sem compromisso. Você só paga se decidir contratar.
+
+Quero meu sistema
 
 Ver demonstrações
-
-Falar no WhatsApp
 
 Fale direto com quem desenvolve.
 
@@ -162,53 +166,47 @@ Atualize o sistema antigo sem perder o histórico.
 
 COMO TRABALHAMOS
 
-Da primeira conversa ao uso diário.
+Da sua ideia aos 60 dias de teste.
 
-Você acompanha o projeto de perto e conversa diretamente com quem escreve o código.
+Antes de contratar, sua equipe pode usar o sistema e conferir se ele realmente resolve o problema.
 
-Contar minha ideia
+Pedir uma apresentação
 
 01
 
-Conversa
+Conte o que precisa
 
-Você mostra a tarefa que consome tempo. Juntos, identificamos onde o processo trava.
+Escolha um tipo de sistema e monte o pedido com as sugestões. O orçamento é gratuito e sem compromisso.
 
 02
 
-Proposta
+Converse com Rosano
 
-Combinamos as entregas, o investimento e os critérios para considerar o trabalho pronto.
+Pelo WhatsApp, vamos entender seu ramo, quem usa o sistema e quais tarefas dão mais trabalho.
 
 03
 
-Protótipo
+Combine o que será feito
 
-Você experimenta as primeiras telas e ajusta o fluxo com a gente.
+Definimos juntos o que a primeira versão precisa resolver, o prazo e quanto custará se você quiser continuar.
 
 04
 
-Desenvolvimento
+Veja seu sistema em ação
 
-Construímos em etapas e você acompanha o que já funciona.
+Criamos uma versão sob medida e mostramos como realizar as tarefas que você descreveu.
 
 05
 
-Testes
+Teste grátis por 60 dias
 
-Validamos os cenários da sua equipe, inclusive falhas, permissões e uso no celular.
+O prazo começa quando liberamos seu acesso. Use o sistema com a equipe e compare o resultado com a rotina anterior.
 
 06
 
-Publicação
+Decida com calma
 
-Preparamos o ambiente, as cópias de segurança e a entrada em operação.
-
-07
-
-Suporte e evolução
-
-Combinamos como atender dúvidas, corrigir problemas e planejar melhorias.
+Se fizer sentido, você aprova a contratação. Se preferir parar, o teste termina sem cobrança e sem renovação automática.
 
 NA PRÁTICA
 
@@ -256,6 +254,18 @@ DÚVIDAS
 
 Antes de começar
 
+Quando começam os 60 dias grátis?
+
+Quando a versão personalizada estiver disponível para sua empresa usar. A conversa, o desenvolvimento e a apresentação não descontam dias do seu teste.
+
+E se eu decidir não contratar?
+
+Você não paga nada pelo teste. Não há renovação automática. Só há cobrança se você aceitar a proposta para continuar.
+
+O que posso avaliar nesses 60 dias?
+
+Escolha uma tarefa que hoje dá trabalho. Por exemplo, compare quantas cobranças sua equipe precisa conferir à mão antes e depois de usar o sistema. Observe também se ficou mais fácil encontrar erros e atender clientes.
+
 Quanto custa desenvolver meu sistema?
 
 O orçamento é sob medida. O número de perfis, as integrações e o que precisa estar pronto na primeira versão fazem diferença. Conte como trabalha hoje e vamos definir um escopo.
@@ -284,7 +294,9 @@ ORÇAMENTO SOB MEDIDA
 
 Qual tarefa você quer simplificar?
 
-Escolha seu projeto e toque nas sugestões para montar o pedido. Ao enviar, você recebe uma confirmação automática no WhatsApp.
+Monte seu pedido com alguns toques. Vamos enviar perguntas pelo WhatsApp para entender o seu negócio e preparar uma apresentação personalizada.
+
+60 dias de uso gratuito. O teste começa quando liberamos seu acesso. Sem compromisso e sem cobrança automática.
 
 Falar no WhatsApp
 
@@ -344,6 +356,6 @@ Não inclua dados de clientes ou informações sigilosas.
 
 Nome · Seu WhatsApp com DDD
 
-Este número é meu. Autorizo a confirmação automática no WhatsApp e o contato da 4D Tech sobre este orçamento.
+Este número é meu. Autorizo a 4D Tech a enviar uma confirmação com perguntas pelo WhatsApp e a falar comigo sobre este orçamento.
 
-Pedido registrado. Continuar no WhatsApp.
+Pedido registrado. Responder ao Rosano.

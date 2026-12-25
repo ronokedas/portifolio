@@ -69,35 +69,43 @@ const serviceList: [LucideIcon, string, string][] = [
 ];
 const steps = [
   [
-    "Conversa",
-    "Você mostra a tarefa que consome tempo. Juntos, identificamos onde o processo trava.",
+    "Conte o que precisa",
+    "Escolha um tipo de sistema e monte o pedido com as sugestões. O orçamento é gratuito e sem compromisso.",
   ],
   [
-    "Proposta",
-    "Combinamos as entregas, o investimento e os critérios para considerar o trabalho pronto.",
+    "Converse com Rosano",
+    "Pelo WhatsApp, vamos entender seu ramo, quem usa o sistema e quais tarefas dão mais trabalho.",
   ],
   [
-    "Protótipo",
-    "Você experimenta as primeiras telas e ajusta o fluxo com a gente.",
+    "Combine o que será feito",
+    "Definimos juntos o que a primeira versão precisa resolver, o prazo e quanto custará se você quiser continuar.",
   ],
   [
-    "Desenvolvimento",
-    "Construímos em etapas e você acompanha o que já funciona.",
+    "Veja seu sistema em ação",
+    "Criamos uma versão sob medida e mostramos como realizar as tarefas que você descreveu.",
   ],
   [
-    "Testes",
-    "Validamos os cenários da sua equipe, inclusive falhas, permissões e uso no celular.",
+    "Teste grátis por 60 dias",
+    "O prazo começa quando liberamos seu acesso. Use o sistema com a equipe e compare o resultado com a rotina anterior.",
   ],
   [
-    "Publicação",
-    "Preparamos o ambiente, as cópias de segurança e a entrada em operação.",
-  ],
-  [
-    "Suporte e evolução",
-    "Combinamos como atender dúvidas, corrigir problemas e planejar melhorias.",
+    "Decida com calma",
+    "Se fizer sentido, você aprova a contratação. Se preferir parar, o teste termina sem cobrança e sem renovação automática.",
   ],
 ];
 const faq = [
+  [
+    "Quando começam os 60 dias grátis?",
+    "Quando a versão personalizada estiver disponível para sua empresa usar. A conversa, o desenvolvimento e a apresentação não descontam dias do seu teste.",
+  ],
+  [
+    "E se eu decidir não contratar?",
+    "Você não paga nada pelo teste. Não há renovação automática. Só há cobrança se você aceitar a proposta para continuar.",
+  ],
+  [
+    "O que posso avaliar nesses 60 dias?",
+    "Escolha uma tarefa que hoje dá trabalho. Por exemplo, compare quantas cobranças sua equipe precisa conferir à mão antes e depois de usar o sistema. Observe também se ficou mais fácil encontrar erros e atender clientes.",
+  ],
   [
     "Quanto custa desenvolver meu sistema?",
     "O orçamento é sob medida. O número de perfis, as integrações e o que precisa estar pronto na primeira versão fazem diferença. Conte como trabalha hoje e vamos definir um escopo.",
@@ -190,16 +198,20 @@ export default function Portfolio() {
                 <em>Seu sistema.</em>
               </h1>
               <p>
-                Criamos sistemas web, aplicativos e automações de WhatsApp que
-                acompanham o jeito que sua empresa trabalha.
+                Conte o que dá trabalho na sua empresa. Criamos um sistema sob
+                medida e mostramos como ele funciona na sua rotina.
               </p>
+              <div className="trial">
+                <strong>Teste grátis por 60 dias</strong>
+                <span>Sem compromisso. Você só paga se decidir contratar.</span>
+              </div>
               <div className="herobuttons">
+                <a href="#orcamento" className="btn green">
+                  Quero meu sistema <ArrowRight size={18} />
+                </a>
                 <a href="#demos" className="btn blue">
                   <Play size={17} fill="currentColor" /> Ver demonstrações
                 </a>
-                <Chat>
-                  <ZapIcon /> Falar no WhatsApp
-                </Chat>
               </div>
               <div className="direct">
                 <Code2 size={17} /> Fale direto com quem desenvolve.
@@ -325,13 +337,13 @@ export default function Portfolio() {
           <div className="wrap split">
             <div>
               <div className="label">COMO TRABALHAMOS</div>
-              <h2>Da primeira conversa ao uso diário.</h2>
+              <h2>Da sua ideia aos 60 dias de teste.</h2>
               <p>
-                Você acompanha o projeto de perto e conversa diretamente com
-                quem escreve o código.
+                Antes de contratar, sua equipe pode usar o sistema e conferir se
+                ele realmente resolve o problema.
               </p>
               <a className="actionlink" href="#orcamento">
-                Contar minha ideia <ArrowRight size={18} />
+                Pedir uma apresentação <ArrowRight size={18} />
               </a>
             </div>
             <ol>
@@ -465,8 +477,13 @@ export default function Portfolio() {
               <div className="label">ORÇAMENTO SOB MEDIDA</div>
               <h2>Qual tarefa você quer simplificar?</h2>
               <p>
-                Escolha seu projeto e toque nas sugestões para montar o pedido.
-                Ao enviar, você recebe uma confirmação automática no WhatsApp.
+                Monte seu pedido com alguns toques. Vamos enviar perguntas pelo
+                WhatsApp para entender o seu negócio e preparar uma apresentação
+                personalizada.
+              </p>
+              <p className="budget-trial">
+                <strong>60 dias de uso gratuito.</strong> O teste começa quando
+                liberamos seu acesso. Sem compromisso e sem cobrança automática.
               </p>
               <Chat origin="orcamento">
                 <ZapIcon /> Falar no WhatsApp

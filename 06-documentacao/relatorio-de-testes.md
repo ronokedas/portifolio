@@ -9,11 +9,11 @@ O teste real de WhatsApp e os avisos estão ativos. O piloto foi enviado uma ún
 | Verificação | Resultado |
 | --- | --- |
 | `npm run build`, `npm run typecheck`, `npm run lint` | Compilação, TypeScript e ESLint passaram. A aplicação também compilou em contêiner Linux ARM64 no servidor. |
-| `npm test` | 49 testes aprovados, sem falhas ou testes ignorados. Cobrem regras das cinco demos, opt-out, autenticação, falhas de serviço, duplicidade e restauração do banco. |
-| `npx playwright test --workers=3 --reporter=list --trace=off` | 72 de 72 testes passaram no servidor local otimizado. Os 24 cenários rodaram em Chromium, WebKit e Firefox. O menu móvel passou a responder a Esc mesmo sem foco no cabeçalho. | Depois dos ajustes visuais finais, os 12 testes da página inicial passaram novamente.
+| `npm test` | 50 testes aprovados, sem falhas ou testes ignorados. Cobrem regras das cinco demos, opt-out, autenticação, falhas de serviço, duplicidade e restauração do banco. |
+| `npx playwright test --workers=2 --reporter=list --trace=off` | 75 de 75 testes passaram em ambiente local isolado. Os 25 cenários rodaram em Chromium, WebKit e Firefox. Uma execução anterior, simultânea às capturas, atingiu o limite de métricas em três testes do Firefox. A repetição usou uma base nova e manteve a proteção de produção. |
 | `node scripts/admin-check.mjs` | O teste isolado encontrou e permitiu corrigir a serialização das linhas do SQLite. Na versão corrigida passaram autenticação, exibição de pedido sintético, CSV, bloqueio em host público e logout. |
 | `npm audit` | Nenhuma vulnerabilidade conhecida retornada na consulta. O instalador avisou sobre o fim do suporte ao ESLint 9 usado no desenvolvimento. |
-| `node scripts/check.mjs` | Título, 39 links locais no modo desligado e 40 no site ativo, âncoras locais, fatura, lembrete, desfazer, FAQ e larguras em 360, 768, 1366 e 1920 px. [Conferência local](evidencias/local/conferencia.json) e [no domínio](evidencias/publico/conferencia.json). Sem itens fora da largura ou respostas HTTP de erro nessa sequência. |
+| `node scripts/check.mjs` | Título, 40 links locais no modo desligado e 41 no site ativo, âncoras locais, fatura, lembrete, desfazer, FAQ e larguras em 360, 768, 1366 e 1920 px. [Conferência local](evidencias/local/conferencia.json) e [no domínio](evidencias/publico/conferencia.json). Sem itens fora da largura ou respostas HTTP de erro nessa sequência. |
 | Verificação pública das cinco demos | Dez aberturas completas, com login preenchido em 360 e 1366 px. [Detalhes por tela](evidencias/publico/demos.json). Páginas de validação, chamado e Pix fictício responderam HTTP 200. |
 | Administração e formulários | Painel e API administrativa públicos responderam 404. O formulário público rejeitou pedido sem consentimento com HTTP 400. Submissões positivas testadas em ambiente local com dados sintéticos. |
 | QR e impressos | [Dez destinos](evidencias/qr.json) verificados nos dois formatos PNG e SVG por decodificação. Conferidos QR e links dos materiais, [dois PDFs e 42 peças sociais](../04-comercial/verificacao.md). |
@@ -55,3 +55,11 @@ O perfil do Google foi conferido novamente no dia da publicação com nota 4,7 d
 O banco manteve um único registro de piloto e passou na verificação de integridade. A sessão de mensagens permaneceu conectada. Os 19 destinos de controle mantiveram seus códigos HTTP, inclusive o 502 anterior. A configuração do proxy continuou idêntica.
 
 O site exibiu o teste real, a opção de simulação, a nota do Google sem contagem e o [preenchimento assistido de vistorias](evidencias/publico/sugestoes-vistoria.png) em 360, 768, 1366 e 1920 px. Os dois formulários recusaram envios sem autorização. Testes com transporte simulado verificaram o destino informado no orçamento, a confirmação, o aviso interno, a deduplicação, os limites e a persistência em caso de falha. O envio real foi o piloto ao titular. Nenhuma nova mensagem foi enviada pela equipe de testes a visitantes ou a cadastros anteriores.
+
+## Apresentação personalizada, 60 dias grátis e simulação de cobrança
+
+Foram conferidas as dez categorias com entradas sintéticas. Cada confirmação usa a categoria escolhida e os rótulos das sugestões reconhecidas. O texto livre e o telefone do visitante não aparecem no rascunho de resposta. O link para Rosano traz o número do pedido e perguntas para entender o contexto do negócio. Não houve novo envio real nesta atualização.
+
+A simulação permite escolher uma fatura com vencimento no dia, uma em atraso ou uma parcela, além de aplicar e desfazer pagamentos, avançar o horário e verificar recibos. O teste cobriu pagamentos antes e depois do lembrete, sem envio pelo WhatsApp. [Exemplo com pagamento parcial](evidencias/publico/cobranca-parcial.png).
+
+A publicação foi conferida em 360, 768, 1366 e 1920 px. A página inicial e os termos exibem a oferta. O teste real permanece habilitado, a base passou na verificação de integridade e o proxy não mudou. Todos os 19 destinos mantiveram os códigos HTTP anteriores.

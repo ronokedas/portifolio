@@ -267,13 +267,14 @@ async function dispatch(
   return outcome.state;
 }
 
-function receipt(test: boolean, state: string) {
+function receipt(test: boolean, state: string, id: number) {
   if (!test)
     return {
       ok: true,
+      pedido: id,
       mensagem:
         state === "enviado"
-          ? "Enviamos uma confirmação automática para o WhatsApp informado. Confira a mensagem com o número do seu pedido."
+          ? "Enviamos uma confirmação automática para o seu WhatsApp. Vamos entrar em contato para entender sua rotina e preparar uma apresentação sem compromisso."
           : state === "aceito"
             ? "A confirmação está na fila de envio. Aguarde a mensagem no seu WhatsApp."
             : ["enviando", "desconhecido", "reservado"].includes(state)
@@ -315,7 +316,7 @@ export async function submit(
     book(store, lead, ip, now, gateway),
   );
   const { test, id, notify, duplicate } = booking;
-  if (duplicate) return receipt(test, duplicate);
+  if (duplicate) return receipt(test, duplicate, id);
   const state =
     booking.recipient === "reservado"
       ? await dispatch(store, gateway, lead, id, "teste", now)
@@ -328,5 +329,5 @@ export async function submit(
       /* A reserva sem confirmação permanece disponível para conferência no painel. */
     }
   }
-  return receipt(test, state);
+  return receipt(test, state, id);
 }

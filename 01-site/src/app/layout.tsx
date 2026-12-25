@@ -5,7 +5,7 @@ import "./global.css";
 import { base, url } from "@/content/brand";
 const title = "4D Tech - Sistemas sob medida para sua empresa";
 const description =
-  "Experimente sistemas de gestão, cobrança, atendimento, vistorias e lojas. Fale com os desenvolvedores em Ananindeua, Pará. Atendimento online em todo o Brasil.";
+  "Criamos sistemas sob medida para sua empresa. Veja uma apresentação personalizada e teste grátis por 60 dias, sem compromisso e sem cobrança automática.";
 export const metadata: Metadata = {
   title: { default: title, template: "%s | 4D Tech - Sistemas" },
   description,
